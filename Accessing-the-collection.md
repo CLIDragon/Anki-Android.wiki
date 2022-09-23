@@ -14,33 +14,54 @@ In order to achieve our goal, all code that must access the collection should do
 
 ### `withCol`
 
-You can access the collection in a block following a `withCol`. In this block, the collection is known as `this`. See for example: 
-
-https://github.com/ankidroid/Anki-Android/blob/51e04cdf6d4a2519000e2635cc5303b529a00753/AnkiDroid/src/main/java/com/ichi2/anki/AbstractFlashcardViewer.kt#L411-L414
+You can access the collection in a block following a `withCol`. In this block, the collection is known as `this`. See [for example](https://github.com/ankidroid/Anki-Android/blob/51e04cdf6d4a2519000e2635cc5303b529a00753/AnkiDroid/src/main/java/com/ichi2/anki/AbstractFlashcardViewer.kt#L411-L414)
+```kotlin
+            withCol {
+                sched.counts() // Ensure counts are recomputed if necessary, to know queue to look for
+                sched.preloadNextCard()
+            }
+```
 
 
 ### Function Parameter
 
-You can access the collection as a function parameter. For example:
+You can access the collection as a function parameter. [For example](https://github.com/ankidroid/Anki-Android/blob/51e04cdf6d4a2519000e2635cc5303b529a00753/AnkiDroid/src/main/java/com/ichi2/async/CollectionOperations.kt#L89-L108)
+```kotlin
+fun deleteMedia(
+    col: Collection,
+    unused: List<String>
+): Int {
+    val m = col.media
+    if (!BackendFactory.defaultLegacySchema) {
+        // FIXME: this provides progress info that is not currently used
+        col.newMedia.removeFiles(unused)
+    } else {
+        for (fname in unused) {
+            m.removeFile(fname)
+        }
+    }
+    return unused.size
+}
+```
 
-https://github.com/ankidroid/Anki-Android/blob/51e04cdf6d4a2519000e2635cc5303b529a00753/AnkiDroid/src/main/java/com/ichi2/async/CollectionOperations.kt#L89-L108
-
-Note that this collections comes from a `withCol` as can be seen on 
-
-https://github.com/ankidroid/Anki-Android/blob/51e04cdf6d4a2519000e2635cc5303b529a00753/AnkiDroid/src/main/java/com/ichi2/anki/DeckPicker.kt#L1526
+Note that this collections comes from a `withCol` as can be seen [on](https://github.com/ankidroid/Anki-Android/blob/51e04cdf6d4a2519000e2635cc5303b529a00753/AnkiDroid/src/main/java/com/ichi2/anki/DeckPicker.kt#L1526) `withCol { deleteMedia(this, unused) }`
 
 This is because, directly or through function calls, all collections objects should come from a `withCol`.
 
 
 ### Property of short lived object
 
-A collection can also be a property of an object, such as in
+A collection can also be a property of an object, such as [in](https://github.com/ankidroid/Anki-Android/blob/51e04cdf6d4a2519000e2635cc5303b529a00753/AnkiDroid/src/main/java/com/ichi2/anki/stats/OverviewStatsBuilder.kt#L35)
+```kotlin
+class OverviewStatsBuilder(private val webView: WebView, private val col: Collection, private val deckId: DeckId, private val type: AxisType) {
+```
 
-https://github.com/ankidroid/Anki-Android/blob/51e04cdf6d4a2519000e2635cc5303b529a00753/AnkiDroid/src/main/java/com/ichi2/anki/stats/OverviewStatsBuilder.kt#L35
-
-However, this is only valid when the lifespan of the object is very short, entirely enclosed in a singe `withCol`. This is typically the case of a Builder class. In this particular example, the lifespan of the objects is exactly three lines: 
-
-https://github.com/ankidroid/Anki-Android/blob/51e04cdf6d4a2519000e2635cc5303b529a00753/AnkiDroid/src/main/java/com/ichi2/anki/stats/AnkiStatsTaskHandler.kt#L87-L89
+However, this is only valid when the lifespan of the object is very short, entirely enclosed in a singe `withCol`. This is typically the case of a Builder class. In this particular example, the lifespan of the objects is exactly [three lines](https://github.com/ankidroid/Anki-Android/blob/51e04cdf6d4a2519000e2635cc5303b529a00753/AnkiDroid/src/main/java/com/ichi2/anki/stats/AnkiStatsTaskHandler.kt#L87-L89)
+```kotlin
+                    val overviewStatsBuilder =
+                        OverviewStatsBuilder(webView, collectionData, mDeckId, statType)
+                    overviewStatsBuilder.createInfoHtmlString()
+```
 
 ## Restriction on the code around `withCol`
 
