@@ -27,7 +27,8 @@ You should note that `withCol` is a [suspend function](https://kotlinlang.org/do
 The most standard way to call a coroutine function in AnkiDroid are:
 * calling it inside a function which is marked `suspend` already
 * putting `withCol` in a block that takes a coroutine block, such as:
-  * `launchCatchingTask` which, as the name suggest, catch anything that is thrown (so you should ensure that you catch any exception you care about inside the block
+  * `runTest`, which, as the name suggest, is a coroutine for tests. That ensures in particular that the test does not ends while waiting for the asynchronous access to the collectino,
+  * `launchCatchingTask` which, as the name suggest, catch anything that is thrown (so you should ensure that you catch any exception you care about inside the block,
   * or `withProgress`, that displays a progress bar, blocking the UI until the task is done. `withProgress` needs to be inside launchCatchingTask.
 
 ## Restriction on the code inside `withCol` block.
@@ -71,12 +72,6 @@ Here we explain how me can consider that the migration was successful.
 
 There are two ways to migrate code using a collection. We'll describe both and then explain how to chose the best one.
 
-### Not using collection
-
-If you see a use of a collection, the first question should be "is there an easy way to avoid using it". Do not go out of your way. But if a simple changes can reuse already existing data, that may avoid launching an extra task. 
-
-For example, instead of `withCol{decks.count()}`, you could directly do `decks.count()` if you already have access to the deck manager in your code. Since any action that would cause the collection to close and the deck manager to change, would also reload the current activity, it is still probably safe to keep a reference to the deck manager itself and reuse it multiple time.
-
 ### Taking `col: Collection` as a method argument.
 
 If you actually need access to the collection, this is probably the simplest migration possible. Consider the function, in the class `Card`,
@@ -115,13 +110,15 @@ Otherwise, you may need to do `launchCatchingTask{withCol{findNotes(query)}}`, a
 
 ### Which method to use
 
-There is not yet an established best-practice, a fixed rules, to decide which of those two methods to use. In case of doubt, don't hesitate to ask for opinion from more experimented contributors on discord or on the github issue you are working on (probably #12439).
+There is not yet an established best-practice, a fixed rules, to decide which of those two methods to use. In case of doubt, don't hesitate to ask for opinion from more experimented contributors on discord or on the github issue you are working on (probably [#12495](https://github.com/ankidroid/Anki-Android/issues/12495)).
 
 Here are a few rules of thumbs:
 
 #### Transform `CollectionHelper`'s `getCol` into `withCol`
 
-Indeed, in both case, we are simply getting a col from the current context
+Indeed, in both case, we are simply getting a col from the current context. If you are not already in a suspend function, you need to move the code to an asynchronous task. There is two main ways to do it.
+* If you're in a test, adds `runTest {` at the start of the test end a `}` at its end, to ensure that the test is run in a coroutine, and waits for the coroutine to ends before declaring the test a success.
+* Otherwise, you may need to put `withCol` in a `launchCatchingTask`
 
 #### Back-end method should take the collection as an argument
 
