@@ -10,15 +10,37 @@ In this part, we explain what a developer needs to know when manipulating the co
 
 ## How should collection be accessed
 
-In order to achieve our goal, all code that must access the collection should do so either:
-* using `withCol{myCode}`, where, in `myCode`, `this` represents the collection,
-* using an instance of the collection that is given as function argument. 
+In order to achieve our goal, all code that must access the collection should do it in one of three ways.
 
-For example,
-```Kotlin
-val count = withCol { decks.count() }
-```
-Note that `decks` here is a value from the Collection object.
+### `withCol`
+
+You can access the collection in a block following a `withCol`. In this block, the collection is known as `this`. See for example: 
+
+https://github.com/ankidroid/Anki-Android/blob/51e04cdf6d4a2519000e2635cc5303b529a00753/AnkiDroid/src/main/java/com/ichi2/anki/AbstractFlashcardViewer.kt#L411-L414
+
+
+### Function Parameter
+
+You can access the collection as a function parameter. For example:
+
+https://github.com/ankidroid/Anki-Android/blob/51e04cdf6d4a2519000e2635cc5303b529a00753/AnkiDroid/src/main/java/com/ichi2/async/CollectionOperations.kt#L89-L108
+
+Note that this collections comes from a `withCol` as can be seen on 
+
+https://github.com/ankidroid/Anki-Android/blob/51e04cdf6d4a2519000e2635cc5303b529a00753/AnkiDroid/src/main/java/com/ichi2/anki/DeckPicker.kt#L1526
+
+This is because, directly or through function calls, all collections objects should come from a `withCol`.
+
+
+### Property of short lived object
+
+A collection can also be a property of an object, such as in
+
+https://github.com/ankidroid/Anki-Android/blob/51e04cdf6d4a2519000e2635cc5303b529a00753/AnkiDroid/src/main/java/com/ichi2/anki/stats/OverviewStatsBuilder.kt#L35
+
+However, this is only valid when the lifespan of the object is very short, entirely enclosed in a singe `withCol`. This is typically the case of a Builder class. In this particular example, the lifespan of the objects is exactly three lines: 
+
+https://github.com/ankidroid/Anki-Android/blob/51e04cdf6d4a2519000e2635cc5303b529a00753/AnkiDroid/src/main/java/com/ichi2/anki/stats/AnkiStatsTaskHandler.kt#L87-L89
 
 ## Restriction on the code around `withCol`
 
