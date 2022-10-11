@@ -14,10 +14,13 @@ Any time the library is updated or the usage is changed, the developer making th
 
 ## Steps to test:
 
+1.  Open the Settings in the App, go to General, verify it is set to "Never" (that is the default for debug builds)
+1.  Open the Settings in the App, go to Developer, trigger test crash. There should be no ACRA interaction (it is set to never!)
 1.  Open the Settings in the App, go to General Settings, and change the Error Reporting Mode to something other than "Never" (otherwise since it is a debug build, ACRA reports won't be generated)    
 1.  Get access to an acralyzer application so you can see the reports. By default debug ACRA reports will go to the main acralyzer instance and you'll need to ask one of the maintainers for read access to the database. Or you may set up your own acralyzer with the instructions below, and configure your debug builds to use it.
-1.  Open "advanced" settings in the app, scroll all the way to the bottom, you should see a "Trigger test crash" entry in debug builds. If you touch that, the app crashes with a unique exception trace each time so you can test that crash reporting is working on the report collection server. If it wasn't a unique exception only the first exception report would go through because of the ACRALimiter configuration
+1.  Open "Developer" settings in the app, scroll all the way to the bottom, you should see a "Trigger test crash" entry in debug builds. If you touch that, the app crashes with a unique exception trace each time so you can test that crash reporting is working on the report collection server. If it wasn't a unique exception only the first exception report would go through because of the ACRALimiter configuration
 1.  If you need repeated crashes remember to reset "Reporting Mode" to something other than "Never" on each restart
+1.  If you change the version number of the app temporarily to one number high, you should be able to trigger a new crash again, as ACRA limiter data should be deleted on new versions
 
 You can read about the recent experience upgrading AnkiDroid's ACRA, as well as future ACRA testing directions, [in a related ACRA thread here](https://github.com/ACRA/acra/commit/05e9a5384a981f905913b524f323108838154fe7#commitcomment-29569186) if you are interested.
 
