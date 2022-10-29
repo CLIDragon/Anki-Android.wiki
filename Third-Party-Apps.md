@@ -49,3 +49,6 @@ Learn foreign languages by movies with subtitles. For all of the detected unknow
 
 ### [Wakari-chan](https://play.google.com/store/apps/details?id=org.furidamu.wakari_chan)
 A Japanese dictionary that shows translations as an overlay over the current screen. To translate a word, tap and hold it to select, then open Wakari-chan from the context menu. Results will include the word that was selected, as well as any prefixes of that word. Dictionary entries can be exported directly to Anki as cards for further study.
+
+### [Smart Book](https://play.google.com/store/apps/details?id=com.kursx.smartbook)
+Smart Book allows you to read books in any foreign language. It provides the ability to translate any word in one click. Supports automatic synchronization of saved words with Anki.
