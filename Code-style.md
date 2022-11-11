@@ -231,6 +231,7 @@ if (condition)
  * comment                     *comment
  */                            */
 ```
+
 ## Blank Lines
 ### Three blank lines should be used in the following circumstances:
 * Between sections of a source file.
@@ -391,23 +392,27 @@ public double computeLocation(double x, double y, int zone)
 ### The TODO comment should be used to indicate pending tasks, code that is temporary, a short-term solution or good enough but not perfect code.
 ### The FIXME comment should be used to flag something that is bogus and broken.
 # Logging
-### All logs should be written in English.
-### The use of logs in release should be strictly restricted to the necessary ones.
-### Logs should be terse but still understandable.
-### Logs must never contain private information or protected content.
-### System.out.println() or printf (in native code) must never be used.
-### The ERROR level should only be used when something fatal has happened.
-### The WARNING level should be used when something serious and unexpected happened.
-### The INFORMATIVE level should be used to note something interesting to most people.
-### The DEBUG level should be used to note what is happening on the device that could be relevant to investigate and debug unexpected behaviours.
-### The VERBOSE level should be used for everything else.
-### A DEBUG log should be inside an if (LOCAL_LOGD) block.
+
+- All logs should be written in English.
+- The use of logs in release should be strictly restricted to the necessary ones.
+- Logs should be terse but still understandable.
+- Logs must never contain private information or protected content.
+- System.out.println() or printf (in native code) must never be used.
+
+## Log levels
+- The ERROR level should only be used when something fatal has happened, and it is not recoverable
+- The WARNING level should be used when something serious and unexpected happened, but you can recover
+- The INFORMATIVE level should be used to note something interesting to most people
+- The DEBUG level should be used to note what is happening on the device that could be relevant to investigate and debug unexpected behaviours.
+- The VERBOSE level should be used for everything else.
+- A DEBUG log should be inside an if (LOCAL_LOGD) block.
 ```java
 if (LOCAL_LOGD) {
     Timber.d("Debugging application");
 }
 ```
-### A VERBOSE log should be inside an if (LOCAL_LOGV) block.
+
+- A VERBOSE log should be inside an if (LOCAL_LOGV) block.
 ```java
 if (LOCAL_LOGV) {
     Timber.v("Infroming about current state");
@@ -714,6 +719,12 @@ try {
     android:orientation="horizontal"                        >
     >	
 ```
+
+# Use of Experimental features
+
+We avoid using experimental features in languages as a general rule.
+
+As an exception - it *may be* that an experimental feature is nearing general release - that is the API for it is known to be fixed and stable, at which point use of the feature may be accepted if there is a compelling technical reason to do so.
 
 # Cheat Sheet
 
