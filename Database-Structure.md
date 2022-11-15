@@ -19,7 +19,7 @@ In linux `sqliteman` or `sqlite3` can be used to read and modify the `.anki2` fi
 
 # Terminology
 
-Anki contains bascially the following types:
+Anki contains basically the following types:
 
 1. Cards
 2. Decks
@@ -48,7 +48,7 @@ CREATE TABLE cards (
       --   for card templates, valid values are from 0 to num templates - 1
       --   for cloze deletions, valid values are from 0 to max cloze index - 1 (they're 0 indexed despite the first being called `c1`)
     mod             integer not null,
-      -- modificaton time as epoch seconds
+      -- modification time as epoch seconds
     usn             integer not null,
       -- update sequence number : used to figure out diffs when syncing. 
       --   value of -1 indicates changes that need to be pushed to server. 
@@ -368,7 +368,7 @@ Here is an annotated description of the JSONObject in the conf field of the `col
 ```java
 {
     "curDeck": "The id (as int) of the last deck selected (during review, adding card, changing the deck of a card)",
-    "activeDecks": "The list containing the current deck id and its descendent (as ints)",
+    "activeDecks": "The list containing the current deck id and its descendant (as ints)",
     "newSpread": "In which order to view to review the cards. This can be selected in Preferences>Basic. Possible values are:
       0 -- NEW_CARDS_DISTRIBUTE (Mix new cards and reviews)
       1 -- NEW_CARDS_LAST (see new cards after review)
@@ -404,7 +404,7 @@ Here is an annotated description of the JSONObject in the conf field of the `col
     'noteTags' -- the browser column'Tags',
     'note' -- the browser column'Note',
     The default columns are: noteFld, template, cardDue and deck
-    This is not in the json at creaton. It's added when the browser is open.
+    This is not in the json at creation. It's added when the browser is open.
      "
 }
 ```
