@@ -52,7 +52,7 @@ If these links don't work, open the Google Play application on your device, sear
 
 **Note:** If installation fails for some reason, try <a href='#Uninstalling.md'>uninstalling</a> AnkiDroid, rebooting,  and try again.
 
-**Note:** Syncing with Anki Web is no longer supported on versions < 2.3.2
+**Note:** Syncing with AnkiWeb is no longer supported on versions < 2.3.2
 
 
 # Uninstalling
