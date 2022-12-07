@@ -28,6 +28,7 @@ This page contains information on how you can contribute back to the AnkiDroid p
   - [Branching Model](#branching-model)
   - [Localization Administration](#localization-administration)
   - [Code Coverage](#code-coverage)
+  - [Adding Gesture Support](#adding-gesture-support)
 * [Developer options](#developer-options)
 * [Other development tools](#other-development-tools)
   - [SQLite browser](#sqlite-browser)
@@ -346,6 +347,85 @@ In march 2021, only 36% of the code were covered. That is that all of our test o
 Not 100% of the code have to be covered. In particular, it is useless to cover part of the code that should be rewritten, or ported to rust. Use your own judgement or discuss with maintainers if you have got a doubt. 
 
 Coverage can also be generated on your computer. This is mostly useful if you want to check that you correctly covered the code you expected to cover. You can do it by running tests with `./gradlew jacocoTestReport`  and looking at the report on `%AnkiDroidRoot%/AnkiDroid/build/reports/jacoco/jacocoUnitTestReport/html/index.html` in your browser
+
+
+## Adding Gesture Support
+
+### To support gestures in an AbstractFlashcardViewer implementation:
+`AbstractFlashCardViewer` implements `ViewerCommand.CommandProcessor`, which contains the `executeCommand` function, which handles gesture support.
+1. Add a new string resource for the class/category title in `10-preferences.xml`
+    - ex. `<string name="controls_previewer_category" maxLength="41">Previewer commands</string>`
+1. Add a new `PreferenceCategory` to `preference_controls.xml`
+    - ex. `<PreferenceCategory android:title="@string/controls_previewer_category" android:key="@string/controls_command_mapping_cat_previewer_key" />`
+1. Add a new entry to controls preferences, in `preferences.xml`
+    - ex. `<string name="controls_command_mapping_cat_previewer_key">key_map_category_previewer</string>`
+1. Add the new command category to `ControlsSettingsFragment` in `initSubscreen()`
+    - ex. 
+      ```
+      initSubscreen() {
+        // ...
+        // Previewer-specific commands
+        val commandMappingCategoryPreviewer = requirePreference<PreferenceCategory>(R.string.controls_command_mapping_cat_previewer_key)
+        addControlsToCategory(commandMappingCategoryPreviewer, ViewerCommand.previewerCommands)
+      }
+      ```
+1. Index the new command category for searching by adding it in `Preferences`
+    - ex.
+      ```
+      private fun configSearchBar() // ...
+        indexSearchConfigItems(ViewerCommand.previewerCommands, R.string.controls_previewer_category)
+      // ...
+      ```
+1. Add a new command category to the `ViewerCommand` `companion object`
+    - ex. 
+      ``` 
+      val previewerCommands: List<ViewerCommand>
+        get() = listOf(
+          SHOW_NEXT_CARD,
+          SHOW_PREV_CARD
+      )
+      ````
+1. Add the new command category to `ViewerCommandTest.all_gesture_commands_are_used()`
+    - ex.
+      ```
+      for (command in ViewerCommand.previewerCommands) {
+        remainingCommands.remove(command)
+      }
+      ```
+1. Override `executeCommand` in the Viewer class and andle ViewerCommand actions
+    - ex. 
+      ```
+      class Previewer : AbstractFlashcardViewer() { 
+      // ...
+        override fun executeCommand(which: ViewerCommand, fromGesture: Gesture?) {
+          return when (which) {
+            ViewerCommand.{COMMAND_NAME} -> {
+              thingToDoOnGesture()
+              true
+            }
+            else -> false
+        }
+      // ...
+      ```
+1. Follow Localization steps in [Handling translations](#handling-translations) to get translations
+
+### To add new gesture commands to an existing category:
+1. Add the command text to `11-arrays.xml`
+    - ex. `<string name="gesture_preview_next_card">Preview next card</string>`
+1. Add enumerator value to `ViewerCommand.values()`, with the `resourceId` from the previous step
+    - ex. `R.string.gesture_preview_next_card`
+1. Add new command to the correct category in the `companion object`
+    - Commands can be duplicated across the different categories, ie `EDIT` could be supported in both `Reviewer` and `Previewer`
+    - ex.
+    ```
+    val previewerCommands: List<ViewerCommand>
+      get() = listOf(
+        SHOW_NEXT_CARD,
+        SHOW_PREV_CARD
+      )
+    ```
+1. Handle the gestures by following step 8 above
+ 
 
 # Developer options
 
