@@ -10,7 +10,7 @@ First, let me list the services that we use today. That may illustrate the choic
 * java and kotlin compiler, for compilation
 * We use [gradle](https://github.com/ankidroid/Anki-Android/blob/main/gradlew) as a build system.
 * We use [open collective](https://opencollective.com/ankidroid) for donations,
-* We use [crowdin](https://crowdin.com/project/ankidroid) for translation,
+* We use [crowdin](https://crowdin.com/project/ankidroid) and [pontoon](https://i18n.ankiweb.net/) for translation,
 * We use github to host code, host our wiki, and a lot of automated [actions](https://github.com/ankidroid/Anki-Android/tree/main/.github/workflows) such as automated testing, linting, adding milestone to PR, publishing an update, updating translation from, hosting various alpha binaries,
 * We use [codecove](https://codecov.io/gh/ankidroid/Anki-Android/) for code coverage by test,
 * We use Play Store, F-store and Amazon store to distribute our app to users and update the apps,
@@ -76,7 +76,7 @@ A lot of our userbase has small smartphone. We will almost certainly reject a li
 
 ### How buggy is it
 
-Sometime we must accept buggy code when there is no alternative. As an example, MathJax 3 seems to render improperly some mathematics equation that were rendered properly with MathJax2. However, Anki uses MJ3 and MJ 2 is not updated anymore. While rendering bugs are frustrating for users using it, there is still no alternative in this space, especially since many anki cards are written for mathjax and some uses MJ 3 features. Furthermore, rendering bugs don't leak or destry user data
+Sometime we must accept buggy code when there is no alternative. As an example, MathJax 3 seems to render improperly some mathematics equation that were rendered properly with MathJax2. However, Anki uses MJ3 and MJ 2 is not updated anymore. While rendering bugs are frustrating for users using it, there is still no alternative in this space, especially since many anki cards are written for mathjax and some uses MJ 3 features. Furthermore, rendering bugs don't leak or destroy user data
 
 However, in general, we prefer dependencies that are not buggy. That means in particular, dependencies that are used by a lot of product, which would have detected and reported those bugs. That also means that there is a ticket/issue system so that we can check how the dependency deals with bugs.
 
