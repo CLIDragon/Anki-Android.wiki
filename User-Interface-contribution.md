@@ -1,26 +1,29 @@
-In this document, written in March 2021, we expects to explains the rules regarding User Interface changes in AnkiDroid in the near future.
+In this document we explains the rules regarding User Interface changes in AnkiDroid in the near future.
 
-# We avoid changes
-As a general rule, we are conservatives and avoid changes. Almost every UI change should have an associated accepted issue in our issue tracker.
+# Introduction
 
-It’s easy for a lot of people to have an opinion on UI changes as they are very visible, and this leads to long discussions. We want to avoid this as we are currently time-constrained, since March 2021 we have a lot of active contributors, we must select a Google Summer of Code student, and we have little time left.
+It is no secret that many users find it hard to start using AnkiDroid. Even after months of usage, users may have missed some features which would improve their experience. Improving AnkiDroid user interface is an important task, both for our user base (current and future), and for the success of this application.
 
-Similarly nearly every change results in complaints from existing users that are used to the existing style, and even PRs from the community to turn the change into an option. Meaning we would have two styles to maintain forever if we accept the PR. So ours have demonstrated in their reviews and their actions (via PRs) they feel a real cost and many prefer there are now UI/UX changes.
+Millions of users across the worlds already uses AnkiDroid regularly. We care about not breaking a tool that already works. While we welcome improvements, let it be clear that we require changes to be discussed before being incorporated in the application. The more important the changes, the more justifications it requires.
 
-Here is a list of things that matter to us and may justify a rejection of a change
+We must add that most of the core team behind AnkiDroid are softwares engineers who have limited experience with UI, design, UX for general public. In an ideal world, a senior designer would join the project, discuss with the userbase and the contributors, gain trust, and lead fundamentals improvement. In the meantime, we mostly consider incremental improvements.
 
-# Criterias we take into consideration
+
+# Criteria we take into consideration
+
+Below, we list various criteria we take into consideration to approve or reject a change.
+
 ## Anki Ecosystem Compatibility
 
-Our primary goal is to stay functionally compatible with Anki Desktop, and many UI changes also contain functional changes. If our functionality differs from Anki Desktop, we consider it to be a bug unless a strong justification is given.
+Our primary goal is to stay functionally compatible with Anki Desktop. If AnkiDroid has a feature which differs from Anki Desktop, we consider it to be a bug unless a strong justification is given.
 
 ## Localisation/Internationalisation
-AnkiDroid is available in 90+ languages. If any image/media contains hard-coded text, then our translators will be unable to translate it.
+AnkiDroid is available in 90+ languages. We want to be localizable. That implies in particular that no text can be hard coded or embedded in images.
 
 ## App size
 We have users all around the world. In some places, internet access is expensive and devices do not have a lot of storage. We try to keep the app as small as possible. Any changes that increase the app size considerably, in particular adding images, sound and/or videos will probably be rejected unless there is an excellent reason for it. For example, we would prefer to link to a YouTube video rather than embed it in the app.
 
-## Day and night
+## Day and night mode
 AnkiDroid has multiple color themes. We require screenshots in both modes as soon as we suspect one mode may break.
 
 ## Screen size
@@ -41,20 +44,17 @@ AnkiDroid aims to be accessible and any change that is made should improve acces
 ## Design
 We do our best to follow [Material Design](https://material.io) guidelines. Ideas that do not adhere to those standards will likely not be considered as they will not have the correct UI/UX experience on the platform.
 
-# Changes we may accept
+# Changes we easily accept
 
 Please discuss with us any change you expect to make if it’s complex. If it’s really simple and you are okay with having your work rejected, you are free to make the change you want and send a screenshot with the project. Here is a list of cases where we may accept changes.
 
 ## Accepted Issues
 If a UI-based issue has been created by a maintainer, or has been labeled as ‘Accepted’ then it is open for PRs.
 
-## Onboarding
-A change that’s related to the first use of AnkiDroid and helps users understand how to use the app may be accepted. This is the first thing the user will see so expect it to be subjected to a lot of discussion and change requests.
-
 ## Localization
 If for some reason our current choices do not work well for non-English users, we may accept change. For example, at the time I write this, people are working to improve the right-to-left experience for people using their app mainly in a RTL language. 
 
-If any other change is required for ease of use in a non-english speaking language, please discuss it with us.
+If any other change is required for ease of use in a non-English speaking language, please discuss it with us.
 
 ## Accessibility
 AnkiDroid does not yet satisfy accessibility criteria. If you make a change for accessibility reasons, we may consider it. We will still ask you to do the minimal change that allows the app to satisfy accessibility criteria. We also require you to explain which criteria is not satisfied so that we can check ourselves whether your solution is the best one. 
