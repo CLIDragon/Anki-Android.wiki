@@ -310,15 +310,11 @@ As described in the [contributing wiki](https://github.com/ankidroid/Anki-Androi
 If you want to run several different versions of AnkiDroid side by side (e.g. as described in the [FAQ on using profiles](https://github.com/ankidroid/Anki-Android/wiki/FAQ#how-to-use-different-anki-profiles)), you need to edit the package ID (from com.ichi2.anki) in the following places so that every version of AnkiDroid that you install has a unique ID:
 
 * `applicationId` in `AnkiDroid/build.gradle`
-*  `android:authorities="com.ichi2.anki.flashcards"` and `com.ichi2.anki.permission.READ_WRITE_DATABASE` in `%AnkiDroidRoot/AndroidManifest.xml`
-* `android:targetPackage="com.ichi2.anki"` in `%AnkiDroidRoot/res/xml/*`
-* and optionally the application name `<string name="app_name">A.AnkiDroid</string>` in `%AnkiDroidRoot/res/values/constants.xml`
+* `applicationIdSuffix` in `AnkiDroid/build.gradle`
 
-There is a convenient bash script that automates this process, which you can run from a bash shell from the top level AnkiDroid directory as follows:
+There are some convenient gradle command arguments that automates this process, which you can run from a shell from the top level AnkiDroid directory as follows:
 
-`./tools/parallel-package-name.sh com.ichi2.anki.a AnkiDroid.A`
-
-After running the script you need to compile the source code to a .apk file as explained elsewhere in this guide. Note that these alternate builds will not work with the [AnkiDroid API](https://github.com/ankidroid/Anki-Android/wiki/AnkiDroid-API) as the API expects the standard ID.
+`./gradlew assemblePlayRelease -PcustomSuffix="suffix" -PcustomName="New app name"`
 
 ## Anki database structure
 See the [[separate wiki page|Database-Structure]] for a description of the database structure
