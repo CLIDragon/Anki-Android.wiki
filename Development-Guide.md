@@ -111,7 +111,7 @@ An apk file signed with a standard "debug" key will be generated named `"AnkiDro
 ## AnkiDroid source code overview: Where to find what
  * `/AnkiDroid/src/main/` is the root directory for the main project (`%root`)
  * `%root/java/com/ichi2/anki/` is the directory containing the main AnkiDroid source code.
- * `%root/java/com/ichi2/anki/DeckPicker.java` is the code which runs when starting AnkiDroid from the Android launcher.
+ * `%root/java/com/ichi2/anki/DeckPicker.kt` is the code which runs when starting AnkiDroid from the Android launcher.
  * `%root/java/com/ichi2/libanki/` contains the underlying Anki code which is common to all Anki clients. It is ported directly from the [Anki Desktop python code](https://github.com/ankitects/anki/tree/main/pylib/anki) into Java.
    * Because `libanki` code comes upstream from the common Anki code, edit it only when necessary. Keeping the code consistent with the common core makes it easier to integrate future upgrades.
  * `%root/assets/ ` contains the flashcard.css and HTML templates included with each flash card
