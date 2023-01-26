@@ -61,7 +61,7 @@ Any violation to the guide is allowed if it enhances one of the following, by or
 ### In a method name, the name of the object is implicit and should be avoided.
 * `employee.getName();`// NOT: <del>employee.getEmployeeName();</del>
 ### Negated boolean variable names must be avoided.
-* `boolean isLoaded;`// NOT: boolean isNotLoaded;`
+* `boolean isLoaded;`// NOT: <DEL> boolean isNotLoaded;</del>
 * `boolean isError;`// NOT:<DEL> boolean isNotError;</del>
 ### Abbreviations in names should be avoided.
 * `computeAverage();`// NOT:<DEL> compAvg();</del>
