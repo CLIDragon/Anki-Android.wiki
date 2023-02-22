@@ -1,0 +1,17 @@
+This document simply contains anything that may be relevant to any person working on the scoped-storage migration. Feel free to add anything that may ever be relevant.
+
+# Links:
+* [Project tracking](https://github.com/orgs/ankidroid/projects/1/views/1)
+* [open issues](https://github.com/ankidroid/Anki-Android/labels/Scoped%20storage)
+* [open PR](https://github.com/ankidroid/Anki-Android/pulls?q=is%3Apr+is%3Aopen+label%3A%22Scoped+storage%22)
+* [Original issue](https://github.com/ankidroid/Anki-Android/issues/5304)
+
+# Manual testing
+
+The following on a non-Play Store emulator* allows us to test the SDK 29 -> 30 jump:
+```
+adb shell am compat disable DEFAULT_SCOPED_STORAGE com.ichi2.anki.debug
+adb shell am compat disable FORCE_ENABLE_SCOPED_STORAGE com.ichi2.anki.debug
+adb shell pm grant com.ichi2.anki.debug android.permission.READ_EXTERNAL_STORAGE
+adb shell pm grant com.ichi2.anki.debug android.permission.WRITE_EXTERNAL_STORAGE
+```
