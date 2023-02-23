@@ -1,6 +1,7 @@
 This document simply contains anything that may be relevant to any person working on the scoped-storage migration. Feel free to add anything that may ever be relevant.
 
-# Links:
+# Links
+
 * [Project tracking](https://github.com/orgs/ankidroid/projects/1/views/1)
 * [open issues](https://github.com/ankidroid/Anki-Android/labels/Scoped%20storage)
 * [open PR](https://github.com/ankidroid/Anki-Android/pulls?q=is%3Apr+is%3Aopen+label%3A%22Scoped+storage%22)
