@@ -15,3 +15,7 @@ adb shell am compat disable FORCE_ENABLE_SCOPED_STORAGE com.ichi2.anki.debug
 adb shell pm grant com.ichi2.anki.debug android.permission.READ_EXTERNAL_STORAGE
 adb shell pm grant com.ichi2.anki.debug android.permission.WRITE_EXTERNAL_STORAGE
 ```
+
+* Set `allow_unsafe_migration` in `user.properties` (disables the need for a logged in user before migration)
+* Setting the AnkiDroid Directory to `/AnkiDroid` prompts for migration
+* After a migration, changing the AnkiDroid Directory back to `/AnkiDroid` allows for another migration
