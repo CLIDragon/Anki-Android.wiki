@@ -3,7 +3,7 @@ This document simply contains anything that may be relevant to any person workin
 # Links
 
 * [Project tracking](https://github.com/orgs/ankidroid/projects/1/views/1)
-* [Figma](https://www.figma.com/file/nkm1EXmPUUALwXLAzyWQJd/Scoped-Storage-Migration?node-id=0%3A10&t=m6GDmJpUU7BoYmp9-0#281762514)
+* [Figma](https://www.figma.com/file/nkm1EXmPUUALwXLAzyWQJd/Scoped-Storage-Migration)
 * [Open issues](https://github.com/ankidroid/Anki-Android/labels/Scoped%20storage)
 * [Open PR](https://github.com/ankidroid/Anki-Android/pulls?q=is%3Apr+is%3Aopen+label%3A%22Scoped+storage%22)
 * [Original issue](https://github.com/ankidroid/Anki-Android/issues/5304)
