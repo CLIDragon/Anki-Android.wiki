@@ -5,7 +5,7 @@ Due to Google Policies, AnkiDroid 2.16+ may no longer access the `/AnkiDroid` fo
 * If AnkiDroid 2.16 is using the old location (`/storage/emulated/0/AnkiDroid`)
   * If uninstalled and reinstalled, the collection will be permanently inaccessible to AnkiDroid 2.16 from the Play Store
     * AnkiDroid 2.15 can access this folder
-    * AnkiDroid distributed by GitHub or F-Droid can access this folder
+    * AnkiDroid distributed by [GitHub](https://github.com/ankidroid/Anki-Android/releases/latest) or [F-Droid](https://f-droid.org/en/packages/com.ichi2.anki/)  can access this folder
 * If AnkiDroid 2.16 is using the new location (`/storage/emulated/0/Android/data/com.ichi2.anki/files/AnkiDroid`)
   * Android will offer to wipe this location on uninstall (including AnkiDroid backups)
   * File operations (media sync, import etc...) are much faster
@@ -23,7 +23,7 @@ If you are using the new storage location and didn't delete data, reinstall Anki
 2. If you have a backup (`.apkg` or `.colpkg`). 
    * Open AnkiDroid. On the App Intro/Deck Picker, select 'Restore from Backup' and follow the instructions
 3. If you didn't migrate storage
-   * Install AnkiDroid from [F-Droid](https://f-droid.org/en/packages/com.ichi2.anki/), or [GitHub](https://github.com/ankidroid/Anki-Android/releases/latest and your data will be restored.
+   * Install AnkiDroid from [GitHub](https://github.com/ankidroid/Anki-Android/releases/latest) or [F-Droid](https://f-droid.org/en/packages/com.ichi2.anki/) and your data will be restored.
 4. If you did migrate storage and didn't backup
    * A copy of your collection data (everything except media) is available at `/AnkiDroid`
 5. If you are a new user and didn't backup
