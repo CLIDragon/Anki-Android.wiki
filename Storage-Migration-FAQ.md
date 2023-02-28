@@ -1,29 +1,49 @@
-Android privacy changes require that AnkiDroid moves its collection & media to a location only accessible by the app. 
+Due to Google Policies, AnkiDroid 2.16+ may no longer access the `/AnkiDroid` folder when distributed on the Play Store and (re)installed. AnkiDroid will be removed from the Play Store if these changes are not made.
 
-We cannot distribute the app on the Play Store if we do not make these changes
+⚠️ **Due to these policies, your data is at risk in AnkiDroid 2.16, regardless of whether you migrate storage**
 
-* Data is accessible via USB at `Device\Internal shared storage\Android\data\com.ichi2.anki\1`
-* [[Third Party Apps]] will need to use the [[AnkiDroid API]] to access & modify AnkiDroid data
+* If AnkiDroid 2.16 is using the old location (`/storage/emulated/0/AnkiDroid`)
+  * If uninstalled and reinstalled, the collection will be permanently inaccessible to AnkiDroid 2.16 from the Play Store
+    * AnkiDroid 2.15 can access this folder
+    * AnkiDroid distributed by GitHub or F-Droid can access this folder
+* If AnkiDroid 2.16 is using the new location (`/storage/emulated/0/Android/data/com.ichi2.anki/files/AnkiDroid`)
+  * Android will offer to wipe this location on uninstall (including AnkiDroid backups)
+  * File operations (media sync, import etc...) are much faster
 
-## How does this affect data on SD cards?
+## What is a storage migration
 
-TODO
+A storage migration copies all AnkiDroid files from `/storage/emulated/0/AnkiDroid` to `/storage/emulated/0/Android/data/com.ichi2.anki/files/AnkiDroid1`
 
-## Benefits
+## I uninstalled AnkiDroid, how do I recover my data?
 
-Android is much faster at writing files to this new location
+If you are using the new storage location and didn't delete data, reinstall AnkiDroid and your data will be displayed. Otherwise:
 
-* Media synchronization will be much faster
-* Deck imports will be much faster
+1. If you sync with AnkiWeb
+   * Log in and download your collection from AnkiWeb
+2. If you have a backup (`.apkg` or `.colpkg`). 
+   * Open AnkiDroid. On the App Intro/Deck Picker, select 'Restore from Backup' and follow the instructions
+3. If you didn't migrate storage
+   * Install AnkiDroid from [F-Droid](https://f-droid.org/en/packages/com.ichi2.anki/), or [GitHub](https://github.com/ankidroid/Anki-Android/releases/latest and your data will be restored.
+4. If you did migrate storage and didn't backup
+   * A copy of your collection data (everything except media) is available at `/AnkiDroid`
+5. If you are a new user and didn't backup
+   * If you didn't backup, Android permanently deleted your data on uninstall
 
-## Downsides
+## Why should I migrate
 
-### Before migration
+Migration is only offered to users who sync. After the migration, sync speeds are significantly faster.
 
-* AnkiDroid will lose access to its previous data location when it is uninstalled
-  * If you uninstall AnkiDroid before completing a data migration, you will either need to restore your data from AnkiWeb, or contact us for instructions to manually move the data.
+Since your data is backed up to AnkiWeb, there is very little chance of data loss
 
-### After migration
+## What is needed to use an SD Card
 
-* Android's "Clear Data" will clear all AnkiDroid data, rather than just clearing preferences
-* Uninstalling the app will give you the option of clearing all data
+Nothing. The app should work as previously.
+
+## How do I manually back up my data
+
+Make a copy of `/storage/emulated/0/Android/data/com.ichi2.anki/files/`
+
+## Technical information for addon/third-party app developers
+
+* Data is accessible via USB at `/storage/emulated/0/Android/data/com.ichi2.anki/files/`. Multiple folders may reside here, one per collection
+* [[Third Party Apps]] must use the [[AnkiDroid API]] to access & modify AnkiDroid data/media
