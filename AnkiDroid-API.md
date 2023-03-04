@@ -70,7 +70,7 @@ if (AddContentApi.getAnkiDroidPackageName(context) != null) {
 *Note: To add multiple notes you should use addNotes(), which can often be orders of magnitude faster than calling addNote() in a loop.*
 
 ### Permissions
-The API requires the permission `com.ichi2.anki.permission.READ_WRITE_DATABASE` which is defined by the main AnkiDroid app. This permission will automatically be merged into your manifest if you included the Gradle dependency above. In order to workaround [this Android limitation](https://code.google.com/p/android/issues/detail?id=25906) we use dynamic permission checking to only enforce permissions on Android M and above, or for certain high risk API calls. See the sample app and the API javadoc for more details on working with permissions.
+The API requires the permission `com.ichi2.anki.api.AddContentApi.READ_WRITE_PERMISSION` which is defined by the main AnkiDroid app. This permission will automatically be merged into your manifest if you included the Gradle dependency above. In order to workaround [this Android limitation](https://code.google.com/p/android/issues/detail?id=25906) we use dynamic permission checking to only enforce permissions on Android M and above, or for certain high risk API calls. See the sample app and the API javadoc for more details on working with permissions.
 
 ### Sample app
 A very simple example application is [available here](https://github.com/ankidroid/apisample), which gives an expected real-world implementation of the API in the form of a prototype Japanese-English dictionary. Long-press on an item in the list to send one or more cards to AnkiDroid via the share button on the contextual toolbar.
