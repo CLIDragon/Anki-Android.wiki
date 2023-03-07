@@ -21,3 +21,8 @@ adb shell pm grant com.ichi2.anki.debug android.permission.WRITE_EXTERNAL_STORAG
 * Set `allow_unsafe_migration` in `user.properties` (disables the need for a logged in user before migration)
 * Setting the AnkiDroid Directory to `/AnkiDroid` prompts for migration
 * After a migration, changing the AnkiDroid Directory back to `/AnkiDroid` allows for another migration
+
+## Terminologu
+
+* App Specific folder: The new location: `/storage/emulated/0/Android/comi.ichi2.anki[.A/debug]/files/AnkiDroid`
+* Root folder: The original location: `/stroage/emulated/0/AnkiDroid`
