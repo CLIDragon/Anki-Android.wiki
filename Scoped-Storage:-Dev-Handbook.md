@@ -7,6 +7,7 @@ This document simply contains anything that may be relevant to any person workin
 * [Open issues](https://github.com/ankidroid/Anki-Android/labels/Scoped%20storage)
 * [Open PR](https://github.com/ankidroid/Anki-Android/pulls?q=is%3Apr+is%3Aopen+label%3A%22Scoped+storage%22)
 * [Original issue](https://github.com/ankidroid/Anki-Android/issues/5304)
+* [FAQ](https://github.com/ankidroid/Anki-Android/wiki/Storage-Migration-FAQ)
 
 # Manual testing
 
