@@ -11,6 +11,26 @@ This document simply contains anything that may be relevant to any person workin
 
 # Manual testing
 
+There are many way to test the migration process. Which one you use is a matter of personal preference.
+
+## Zipping
+
+* take a device
+* zip /sdcard/AnkiDroid
+* uninstall current AnkiDroid
+* install the 2.15 APK
+* unzip my backed up /sdcard/AnkiDroid, make sure it's working, 
+* install the 2.16 APK
+
+## Script version
+
+* Enable allow_unsafe_migration in local.properties
+* install AnkiDroid on an AOSP emulator 
+* run the script: tools/set_scoped_storage.sh with the full argument to re-enable access to /AnkiDroid
+* Change the AnkiDroid Directory to storage/emulated/0/AnkiDroid
+
+## ADB version
+
 The following on a non-Play Store emulator* allows us to test the SDK 29 -> 30 jump:
 ```
 adb shell am compat disable DEFAULT_SCOPED_STORAGE com.ichi2.anki.debug
@@ -20,8 +40,8 @@ adb shell pm grant com.ichi2.anki.debug android.permission.WRITE_EXTERNAL_STORAG
 ```
 
 * Set `allow_unsafe_migration` in `user.properties` (disables the need for a logged in user before migration)
-* Setting the AnkiDroid Directory to `/AnkiDroid` prompts for migration
-* After a migration, changing the AnkiDroid Directory back to `/AnkiDroid` allows for another migration
+* Setting the AnkiDroid Directory to `~/AnkiDroid` prompts for migration
+* After a migration, changing the AnkiDroid Directory back to `~/AnkiDroid` allows for another migration
 
 ## Terminology
 
