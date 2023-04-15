@@ -24,9 +24,9 @@ There are many way to test the migration process. Which one you use is a matter 
 
 ## Script version
 
-* Enable allow_unsafe_migration in local.properties
+* Enable allow_unsafe_migration in local.properties, by adding the line `allow_unsafe_migration=true` at the end of this file
 * install AnkiDroid on an AOSP emulator 
-* run the script: tools/set_scoped_storage.sh with the full argument to re-enable access to /AnkiDroid
+* run the script: tools/storage/set_scoped_storage.sh with the full argument to re-enable access to /AnkiDroid
 * Change the AnkiDroid Directory to storage/emulated/0/AnkiDroid
 
 ## ADB version
