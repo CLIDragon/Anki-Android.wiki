@@ -170,6 +170,8 @@ There are two kinds of test in AnkiDroid. Unit test and on-device integration te
 ./gradlew jacocoTestReport
 ```
 
+Note that running `./gradlew jacocoTestReport` will run the unit tests, and then run a connected check on *every currently running emulator and connected device*. If you have a series of emulators that contain `NEW` in their name (that is, if you run `emulator -list-avds` you see `NEW` in the AVD name) then you may appreciate scripts that will start and stop all your NEW emulators at once - https://github.com/ankidroid/Anki-Android/blob/main/tools/quality-check/start_all_emulators.sh and https://github.com/ankidroid/Anki-Android/blob/main/tools/quality-check/stop_all_emulators.sh will do this for you.
+
 #### Note for Apple Silicon Users
 To run tests on Apple Silicon devices, you need to download and setup latest release of arm64 dylib file [Anki-Android-Backend](https://github.com/ankidroid/Anki-Android-Backend/releases/).
 You can either use the script tools/setup-anki-backend.sh or do manual setup:
