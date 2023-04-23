@@ -13,4 +13,7 @@ https://f-droid.org/en/packages/com.ichi2.anki/
 
 * ⚠️ Automated updates are not supported on GitHub
 
+Select `-universal.apk` for AnkiDroid 2.15
+Select the `full-universal.apk` for AnkiDroid 2.16
+
 https://github.com/ankidroid/Anki-Android/releases/latest
