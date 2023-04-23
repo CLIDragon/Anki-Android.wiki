@@ -11,7 +11,7 @@ https://f-droid.org/en/packages/com.ichi2.anki/
 
 ## GitHub
 
-* ⚠️ Automated updates are not supported on GitHub
+* ⚠️ Automated updates are not supported for GitHub releases
 
 ----
 
