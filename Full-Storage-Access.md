@@ -6,8 +6,8 @@ We recommend:
 
 https://f-droid.org/en/packages/com.ichi2.anki/ 
 
-* 2.15 is currently available
-* 2.16 will allow for `MANAGE_EXTERNAL_STORAGE`, which is forbidden by the Play Store, it will provide all 2.16 features while keeping your collection in a location which Android will not offer to delete if AnkiDroid is uninstalled.
+* 2.16 is currently available
+* 2.16 allows for `MANAGE_EXTERNAL_STORAGE`, which is forbidden by the Play Store, it provides all 2.16 features while keeping your collection in a location which Android will not offer to delete if AnkiDroid is uninstalled.
 
 ## GitHub
 
