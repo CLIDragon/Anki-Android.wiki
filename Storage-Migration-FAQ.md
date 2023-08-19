@@ -1,4 +1,4 @@
-Due to Google Policies, AnkiDroid 2.16+ may no longer access the `/AnkiDroid` folder when distributed on the Play Store and (re)installed. AnkiDroid will be removed from the Play Store if these changes are not made.
+Due to Google Policies, AnkiDroid 2.16+ may no longer access the `/AnkiDroid` folder when distributed on the Play Store and (re)installed. AnkiDroid would have been removed from the Play Store if these changes were not made.
 
 ⚠️ **Due to these policies, your data is at risk in AnkiDroid 2.16, regardless of whether you migrate storage**
 
