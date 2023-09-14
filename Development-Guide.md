@@ -70,7 +70,7 @@ If it's unclear exactly what needs to be done, or how to do it, please don't hes
 
 ## Common tasks to get started
 
-Adding code documentation is helpful, and easy to get started with. This includes adding Javadocs to classes, members, and methods, and adding annotations such as `@Nullable` and `@NotNull` to Java, or `@CheckResult` to both Kotlin or Java code.
+Adding code documentation is helpful, and easy to get started with. This includes adding Javadocs to classes, members, and methods, and adding annotations such as `@CheckResult`. It also include cleaning nullability typing, removing `?` in type when it's clear from context that types can not actually be null (e.g. the argument is always used with `!!`)
 
 Increasing [test coverage](https://github.com/ankidroid/Anki-Android/wiki/Development-Guide#code-coverage) is extremely welcomed, as it will considerably improve the future of the codebase.
 
