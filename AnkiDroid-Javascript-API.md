@@ -60,7 +60,7 @@ From the code of 2.17 alpha and 2.16: ([source](https://github.com/ankidroid/Ank
 ```
 
 These flags prevent that the corresponding API calls can be used. 
-I looked a little deeper for SET_CARD_DUE and **nowhere ** in the code this is set to true. My API init call also return it as false. Why is that so?
+I looked a little deeper for SET_CARD_DUE and **nowhere** in the code this is set to true. My API init call also return it as false. Why is that so?
 To me [this issue](https://github.com/ankidroid/Anki-Android/issues/9727) looks like it should be enabled?
 
 ## Show Answer
