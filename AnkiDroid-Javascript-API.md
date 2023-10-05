@@ -46,6 +46,22 @@ The current api version is ```0.0.1```.
    }   
 </script>
 ```
+## Availability of functions
+From the code of 2.17 alpha and 2.16: ([source](https://github.com/ankidroid/Anki-Android/blob/953b9bd879269910ee962b520da9705336d8bc2d/AnkiDroid/src/main/java/com/ichi2/anki/AnkiDroidJsAPIConstants.kt#L55)): 
+```
+        jsApiListMap[MARK_CARD] = false
+        jsApiListMap[TOGGLE_FLAG] = false
+        jsApiListMap[BURY_CARD] = false
+        jsApiListMap[BURY_NOTE] = false
+        jsApiListMap[SUSPEND_CARD] = false
+        jsApiListMap[SUSPEND_NOTE] = false
+        jsApiListMap[SET_CARD_DUE] = false
+        jsApiListMap[RESET_PROGRESS] = false
+```
+
+These flags prevent that the corresponding API calls can be used. 
+I looked a little deeper for SET_CARD_DUE and **nowhere ** in the code this is set to true. My API init call also return it as false. Why is that so?
+To me [this issue](https://github.com/ankidroid/Anki-Android/issues/9727) looks like it should be enabled?
 
 ## Show Answer
 * #### Name
