@@ -96,7 +96,9 @@ If prompted, install the following missing SDK components one by one:
   - Android Support Repository (latest version)
   - Android Support Library (latest version)
 
-After installing these dependencies as prompted, the project should build successfully. If you encounter any issues related to dependencies or the Gradle plugin, please report them to the project maintainers/ (discord)[https://discord.gg/GWgJAEst].
+After installing these dependencies as prompted, the project should build successfully. 
+
+If you get an error like `The project is using an incompatible version (AGP 8.2.0-rc01) of the Android Gradle plugin. Latest supported version is AGP 8.1.2`, then you should check if you have a [new enough release of Android Studio](https://developer.android.com/build/releases/gradle-plugin?buildsystem=ndk-build#updating-gradle). If you encounter any other issues related to dependencies or the Gradle plugin, please report them to the project maintainers/[discord](https://discord.gg/GWgJAEst). 
 
 By following these instructions and avoiding manual updates, you'll help ensure a stable and reliable development environment for the project.
 ## Installing an emulator for testing
