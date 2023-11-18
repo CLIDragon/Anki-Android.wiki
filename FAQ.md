@@ -351,13 +351,23 @@ If you tried all of the above and still couldn't get it to work, then please pos
 
 ### TTS / Text-to-speech is not speaking!
 
-In AnkiDroid 2.9 we migrated AnkiDroid to the new Android System APIs for text-to-speech. Some users have found that with this change their text to speech is no longer speaking. This is a problem with the general system TTS on the device, not with AnkiDroid
+Your phone provides Text to Speech engines which AnkiDroid uses. Most issues are within these engines, and not within AnkiDroid itself. The `Text-to-speech output` preferences on your phone can resolve most issues. These can typically be accessed through `System Preferences -> Languages & Input -> Text-to-speech output`
 
-Make sure it is working in general first: System Preferences -> Languages & Input -> Text-to-speech output -> Play (to run a test)
+Firstly, make sure TTS is working in general: test a voice in your native language, or English within `Text-to-speech output`
 
-Some users have found that uninstalling updates to the TTS engine can work: System Preferences -> Apps & Notifications -> Google Text-to-speech Engine -> options menu -> Uninstall updates
+Then, ensure that your target language has voices downloaded. The TTS engines often falsely report that a voice is installed.
+
+If a voice is shown in AnkiDroid, but not shown in the TTS settings, ensure that your TTS engine has been updated to the latest version.
+
+Some users have found that uninstalling updates to the TTS engine can resolve issues: System Preferences -> Apps & Notifications -> Google Text-to-speech Engine -> options menu -> Uninstall updates
 
 Some users have found that re-downloading the TTS packages for their language works for them: System Preferences -> System -> Languages & Input -> Text-to-speech output -> Preferred engine settings -> install voice data -> choose the affected voice -> delete it, re-download it
+
+### My language is not shown when listing text to speech voices
+
+Android allows multiple TTS engines on your phone. For example: Samsung phones default to the Samsung TTS Engine, which has many less voices than Google TTS
+
+To select a different engine: go to the `Text-to-speech output` settings within System Preferences. Then tap the left side of the 'Preferred Engine' preference. This will allow you to switch to another TTS Engine installed on your phone
 
 ### To use TTS on AnkiDesktop and AnkiDroid
 For field ```Front```
