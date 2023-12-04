@@ -13,6 +13,7 @@ This page contains information on how you can contribute back to the AnkiDroid p
 * [**Source code**](#Source-code)
   - [Android Studio](#Android-Studio)
   - [AnkiDroid source code overview: Where to find what](#ankidroid-source-code-overview-where-to-find-what)
+  - [Anki Desktop pages](#anki-desktop-pages)
   - [Issues to get started with](#issues-to-get-started-with)
   - [Submit Improvements](#submit-improvements)
   - [Git workflow](#git-workflow)
@@ -128,6 +129,14 @@ An apk file signed with a standard "debug" key will be generated named `"AnkiDro
  * `%root/res/values/` contains app strings, whiteboard colors, and a basic HTML template for flashcards.
  * `%root/res/layout/` contains the GUI layouts for most screens.
  * `%root/res/drawable-****/` contains the icons used throughout the app at [various resolutions](https://www.google.com/design/spec/style/icons.html).
+
+## Anki Desktop pages
+
+With our [bridge](https://github.com/ankidroid/Anki-Android-Backend) to [Anki](https://github.com/ankitects/anki)'s backend, we can display the same Svelte pages present in the desktop version.
+
+You can find them in the [ts](https://github.com/ankitects/anki/tree/main/ts) directory of the Anki repository. They are automatically exported into HTML pages by the backend bridge and accessible at `web/pageName.html` (the name corresponds to each subdirectory in the `ts` folder of Anki). So, most changes to an Anki page are expected to be made upstream.
+
+To handle GET and POST requests in Anki pages, we use a custom [NanoHTTPD](https://github.com/NanoHttpd/nanohttpd) server. Additionally, if you are in a DEBUG build, you can inspect the HTML page in your browser (`chrome:inspect` in Chromium-based browsers).
 
 ## Submit improvements
 
