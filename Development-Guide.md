@@ -132,11 +132,13 @@ An apk file signed with a standard "debug" key will be generated named `"AnkiDro
 
 ## Anki Desktop pages
 
-With our [bridge](https://github.com/ankidroid/Anki-Android-Backend) to [Anki](https://github.com/ankitects/anki)'s backend, we can display the same Svelte pages present in the desktop version.
+With our [bridge](https://github.com/ankidroid/Anki-Android-Backend) to [Anki](https://github.com/ankitects/anki)'s backend, we can display the same Svelte pages present in the desktop version. This also means that most changes to an Anki page are expected to be made upstream.
 
-You can find them in the [ts](https://github.com/ankitects/anki/tree/main/ts) directory of the Anki repository. They are automatically exported into HTML pages by the backend bridge and accessible at `web/pageName.html` (the name corresponds to each subdirectory in the `ts` folder of Anki). So, most changes to an Anki page are expected to be made upstream.
+You can find them in the [ts](https://github.com/ankitects/anki/tree/main/ts) directory of the Anki repository. They are automatically exported into HTML pages by the backend bridge and accessible at `web/pageName.html` (the name corresponds to each subdirectory in the `ts` folder of Anki). 
 
-To handle GET and POST requests in Anki pages, we use a custom [NanoHTTPD](https://github.com/NanoHttpd/nanohttpd) server. Additionally, if you are in a DEBUG build, you can inspect the HTML page in your browser (`chrome:inspect` in Chromium-based browsers).
+To handle GET and POST requests in Anki pages, we use a custom [NanoHTTPD](https://github.com/NanoHttpd/nanohttpd) server because WebViews can't intercept POST requests in Android. Additionally, if you are in a DEBUG build, you can inspect the HTML page in your browser (`chrome:inspect` in Chromium-based browsers).
+
+Currently, `com.ichi2.anki.pages` is the package containing the Anki pages that are being reused in AnkiDroid.
 
 ## Submit improvements
 
