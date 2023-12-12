@@ -215,7 +215,7 @@ Please check the following section corresponding to the way you created the imag
 
 Anki Desktop has had built-in support for creating image occlusions since the version [23.10](https://github.com/ankitects/anki/releases/tag/23.10). 
 
-For now, you can review the cards with "Image Occlusion" note type on [the newer pre-release versions of AnkiDroid](https://github.com/ankidroid/Anki-Android/releases) (since 2.17alph3).
+For now, you can review the cards with "Image Occlusion" note type on [the newer pre-release versions of AnkiDroid](https://github.com/ankidroid/Anki-Android/releases) (since 2.17alpha3).
 
 #### Anki Doodle
 
