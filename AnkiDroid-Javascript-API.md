@@ -5,45 +5,29 @@
 This api allow deck developer to add functionality to cards that can call native functions defined in AnkiDroid. This can be used to design whole new layout for buttons, cards info, top bar card counts, mark, flag etc. 
 <br> View this files also for additional information.
 <br>[AbstractFlashcardViewer.java](https://github.com/ankidroid/Anki-Android/blob/main/AnkiDroid/src/main/java/com/ichi2/anki/AbstractFlashcardViewer.java#L3404)
-<br>[card.js](https://github.com/ankidroid/Anki-Android/blob/main/AnkiDroid/src/main/assets/scripts/card.js#L78)
+<br>[js-api.js](https://github.com/ankidroid/Anki-Android/blob/main/AnkiDroid/src/main/assets/scripts/js-api.js#L12)
 
 ## API return values
 
 In all cases where an API defined below will return a value, it is possible the values are effectively "undefined" because they don't make sense in the context. A specific example is that an "ETA" for study time does not make sense in the Previewer. In these cases the return value will always be *type-safe* for use in following code to protect against javascript programming errors, but you should always check the return values themselves to ensure they make sense. In those cases, the "default" return values you will receive are "unknown" for string, -1 for number, and false for boolean. Arrays and Objects will be empty ([] and {} respectively). 
 
 ## Initialize 
-If api is not initialized, then Calling functions ```markCard``` ```toggleFlag``` will not work. Initialize js api using ```AnkiDroidJS.init()```
+If api is not initialized, then api will not be called. Now each api become asynchronous and each api needs to be called using api object.
 
 * #### Name
 ```javascript
-AnkiDroidJS.init()
+var api = new AnkiDroidJS(jsApiContract);
 ```
 * #### Info
 For using these functions, api version and developer contact must be provided.
-The current api version is ```0.0.1```.
-
-* #### Type of return value
-```String```
-<br>All the available functions with ```enabled/disabled``` status of available functions that can be called using JavaScript.
+The current api version is ```0.0.2```.
 
 * #### Usage 
 
 ```javascript
 <script>
-   var jsApi = {"version" : "0.0.1", "developer" : "dev@mail.com"};
-
-   var apiStatus = AnkiDroidJS.init(JSON.stringify(jsApi));
-   console.log(apiStatus);
-   
-   api = JSON.parse(apiStatus);
-   
-   if (api['markCard']) {
-      console.log("API mark card available");
-   }   
-
-   if (api['toggleFlag']) {
-      console.log("API toggle flag available");
-   }   
+   var jsApiContract = { "version": "0.0.2", "developer": /* your email here */ };
+   var api = new AnkiDroidJS(jsApiContract);
 </script>
 ```
 ## Show Answer
@@ -104,57 +88,50 @@ Perform ```Easy``` button click
 
 ## Reschedule card with x days 
 * #### Name
-```AnkiDroidJS.ankiSetCardDue(int)```
+```api.ankiSetCardDue(int)```
 * #### Info
 Reschedule card with x days. This will set the interval of the card to x (cf this [issue](https://github.com/ankidroid/Anki-Android/issues/11275))
 * #### Usage
 ```javascript
-<button onclick="AnkiDroidJS.ankiSetCardDue(5);">Reschedule card in 5 days</button>
+<button onclick="api.ankiSetCardDue(5);">Reschedule card in 5 days</button>
 ```
 
 
 
 ## Mark / Unmark current card
 * #### Name
-```ankiMarkCard()```
+```api.ankiMarkCard()```
 * #### Info
 Adds a tag called "Marked" the current note, so it can be easily found in a search.
 * #### Usage
 ```javascript
-<button onclick="ankiMarkCard();">Mark</button>
+<button onclick="api.ankiMarkCard();">Mark</button>
 ```
 
 
 ## Flag / Remove flag in current card
 * #### Name 
-```ankiToggleFlag()```
+```api.ankiToggleFlag()```
 * #### Info
 Adds a colored marker to the card, or toggles it off. Flags will appear during study, and it can be easily found in a search.
 <br>Pass the arguments ```"none"```, ```"red"```, ```"orange"```, ```"green"```, ```"blue"``` for flagging respective flag.
-<br>Numerical value can also be passed. 
-Number from ```0...4``` can be used to flag.
 ```
-0 - none,
-1 - red,
-2 - orange,
-3 - green,
-4 - blue
+none,
+red,
+orange,
+green,
+blue,
 ```
 For flagging <b>red</b> in current card.
 * #### Usage
 ```javascript
-<button onclick="ankiToggleFlag("red");">Red Flag</button>
+<button onclick="api.ankiToggleFlag('red');">Red Flag</button>
 ```
-For flagging <b>green</b> in current card
-```javascript
-<button onclick="ankiToggleFlag(3);">Green Flag</button>
-```
-
 
 ## Bury Cards
 * #### Name
 ```js
-AnkiDroidJS.ankiBuryCard();
+api.ankiBuryCard();
 ```
 * ### Return
 `boolean`
@@ -164,13 +141,13 @@ Bury current Cards showing in reviewer UI
 
 * #### Usage
 ```html
-<button onclick="AnkiDroidJS.ankiBuryCard();">Bury Card</button>
+<button onclick="api.ankiBuryCard();">Bury Card</button>
 ```
 
 ## Bury Notes
 * #### Name
 ```js
-AnkiDroidJS.ankiBuryNote();
+api.ankiBuryNote();
 ```
 * #### Info
 Bury current Notes showing in reviewer UI
@@ -180,13 +157,13 @@ Bury current Notes showing in reviewer UI
 
 * #### Usage
 ```html
-<button onclick="AnkiDroidJS.ankiBuryNote();">Bury Note</button>
+<button onclick="api.ankiBuryNote();">Bury Note</button>
 ```
 
 ## Suspend Cards
 * #### Name
 ```js
-AnkiDroidJS.ankiSuspendCard();
+api.ankiSuspendCard();
 ```
 * ### Return
 `boolean`
@@ -196,13 +173,13 @@ Suspend current Cards showing in reviewer UI
 
 * #### Usage
 ```html
-<button onclick="AnkiDroidJS.ankiSuspendCard();">Suspend Card</button>
+<button onclick="api.ankiSuspendCard();">Suspend Card</button>
 ```
 
 ## Suspend Notes
 * #### Name
 ```js
-AnkiDroidJS.ankiSuspendNote();
+api.ankiSuspendNote();
 ```
 
 * ### Return
@@ -213,13 +190,13 @@ Suspend current Notes showing in reviewer UI
 
 * #### Usage
 ```html
-<button onclick="AnkiDroidJS.ankiSuspendNote();">Suspend Note</button>
+<button onclick="api.ankiSuspendNote();">Suspend Note</button>
 ```
 
 ## Tag Cards
 * #### Name
 ```js
-AnkiDroidJS.ankiAddTagToCard();
+api.ankiAddTagToCard();
 ```
 
 * #### Info
@@ -227,7 +204,7 @@ Open tags dialog to add tags to current Notes
 
 * #### Usage
 ```html
-<button onclick="AnkiDroidJS.ankiAddTagToCard();">Show Tag Dialog to add tag</button>
+<button onclick="api.ankiAddTagToCard();">Show Tag Dialog to add tag</button>
 ```
 
 
@@ -263,63 +240,63 @@ ankiShowToast("This message will shown in reveiwer");
 
 ## Get status if showing question or answer
 * #### Name
-```AnkiDroidJS.ankiIsDisplayingAnswer()```
+```api.ankiIsDisplayingAnswer()```
 * #### Type of return value
 ```Boolean```
 * #### Info
 Return `true` if reviewer showing answer else `false`
 * #### Usage
 ```javascript
-console.log(AnkiDroidJS.ankiIsDisplayingAnswer());
+console.log(api.ankiIsDisplayingAnswer());
 ```
 
 
 ## Get fullscreen status
 * #### Name
-```AnkiDroidJS.ankiIsInFullscreen()```
+```api.ankiIsInFullscreen()```
 * #### Type of return value
 ```Boolean```
 * #### Info
 Return fullscreen status in webview
 * #### Usage
 ```javascript
-console.log(AnkiDroidJS.ankiIsInFullscreen());
+console.log(api.ankiIsInFullscreen());
 ```
 
 ## Get show / hide status of topbar
 * #### Name
-```AnkiDroidJS.ankiIsTopbarShown()```
+```api.ankiIsTopbarShown()```
 * #### Type of return value
 ```Boolean```
 * #### Info
 It can be used to show / hide custom topbar design. See [#6747](https://github.com/ankidroid/Anki-Android/pull/6747) for more.
 * #### Usage
 ```javascript
-console.log(AnkiDroidJS.ankiIsTopbarShown());
+console.log(api.ankiIsTopbarShown());
 ```
 
 ## Night mode mode status
 * #### Name
-```AnkiDroidJS.ankiIsInNightMode()```
+```api.ankiIsInNightMode()```
 * #### Type of return value
 ```Boolean```
 * #### Info
 Get night mode status. It can used to toggle between custom ```css``` based on the status.
 * #### Usage
 ```javascript
-console.log(AnkiDroidJS.ankiIsInNightMode());
+console.log(api.ankiIsInNightMode());
 ```
 
 ## Get status about metered connection
 * #### Name
-```AnkiDroidJS.ankiIsActiveNetworkMetered()```
+```api.ankiIsActiveNetworkMetered()```
 * #### Type of return value
 ```Boolean```
 * #### Info
 Status about device connected to metered connection. It can be used stop loading heavy assets.
 * #### Usage
 ```javascript
-console.log(AnkiDroidJS.ankiIsActiveNetworkMetered());
+console.log(api.ankiIsActiveNetworkMetered());
 ```
 
 
@@ -328,152 +305,152 @@ Add functions to ```Front / Back side``` of card to get info.
 
 ## New card count
 * #### Name 
-```AnkiDroidJS.ankiGetNewCardCount()```
+```api.ankiGetNewCardCount()```
 * #### Type of return value
 ```String```
 * #### Info
 Return number of new card count
 * #### Usage
 ```javascript
-console.log(AnkiDroidJS.ankiGetNewCardCount());
+console.log(api.ankiGetNewCardCount());
 ```
 
 ## Learn card count
 * #### Name 
-```AnkiDroidJS.ankiGetLrnCardCount()```
+```api.ankiGetLrnCardCount()```
 * #### Type of return value
 ```String```
 * #### Info
 Return number of learn card count
 * #### Usage
 ```javascript
-console.log(AnkiDroidJS.ankiGetLrnCardCount());
+console.log(api.ankiGetLrnCardCount());
 ```
 
 
 ## Review card count
 * #### Name 
-```AnkiDroidJS.ankiGetRevCardCount()```
+```api.ankiGetRevCardCount()```
 * #### Type of return value
 ```String```
 * #### Info
 Return number of review card count
 * #### Usage
 ```javascript
-console.log(AnkiDroidJS.ankiGetRevCardCount());
+console.log(api.ankiGetRevCardCount());
 ```
 
 
 ## ETA
 * #### Name 
-```AnkiDroidJS.ankiGetETA()```
+```api.ankiGetETA()```
 * #### Type of return value
 ```int```
 * #### Info
 Return remaining time to complete review
 * #### Usage 
 ```javascript
-console.log(AnkiDroidJS.ankiGetETA());
+console.log(api.ankiGetETA());
 ```
 
 
 ## Mark status
 * #### Name
-```AnkiDroidJS.ankiGetCardMark()```
+```api.ankiGetCardMark()```
 * #### Type of return value
 ```true/false```
 * #### Info 
 Return current card marked or not. Return boolean value of mark status, true for marked, false for unmarked
 * #### Usage
 ```javascript
-console.log(AnkiDroidJS.ankiGetCardMark());
+console.log(api.ankiGetCardMark());
 ```
 
 
 ## Flag status
 * #### Name
-```AnkiDroidJS.ankiGetCardFlag()```
+```api.ankiGetCardFlag()```
 * #### Type of return value
 ```int```
 * #### Info
 Return int value of flag 
 ```
-0-none, 
-1-red, 
-2-orange, 
-3-green, 
-4-blue
+none, 
+red, 
+orange, 
+green, 
+blue
 ```
 * #### Usage
 ```javascript
-console.log(AnkiDroidJS.ankiGetCardFlag());
+console.log(api.ankiGetCardFlag());
 ```
 
 ## Card ID
 * #### Name 
-```AnkiDroidJS.ankiGetCardId()```
+```api.ankiGetCardId()```
 * #### Type of return value
 ```long```
 * #### Info
 Returns the ID of the card. Example: ```1477380543053```
 * #### Usage
 ```javascript
-console.log(AnkiDroidJS.ankiGetCardId());
+console.log(api.ankiGetCardId());
 ```
 
 ## Notes ID
 * #### Name 
-```AnkiDroidJS.ankiGetCardNid()```
+```api.ankiGetCardNid()```
 * #### Type of return value
 ```long```
 * #### Info
 Returns the ID of the note which generated the card. Example: ```1590418157630```
 * #### Usage
 ```javascript
-console.log(AnkiDroidJS.ankiGetCardNid());
+console.log(api.ankiGetCardNid());
 ```
 
 ## Deck ID
 * #### Name 
-```AnkiDroidJS.ankiGetCardDid()```
+```api.ankiGetCardDid()```
 * #### Type of return value
 ```long```
 * #### Info
 Returns the ID of the deck which contains the card. Example: ```1595967594978```
 * #### Usage
 ```javascript
-console.log(AnkiDroidJS.ankiGetCardDid());
+console.log(api.ankiGetCardDid());
 ```
 
 
 ## Get deck name
 * #### Name
-```AnkiDroidJS.ankiGetDeckName()```
+```api.ankiGetDeckName()```
 * #### Type of return value
 ```String```
 * #### Info
 Return deck name currently showing in webview/reviewer
 * #### Usage
 ```javascript
-console.log(AnkiDroidJS.ankiGetDeckName());
+console.log(api.ankiGetDeckName());
 ```
 
 ## Last modified time of card
 * #### Name 
-```AnkiDroidJS.ankiGetCardMod()```
+```api.ankiGetCardMod()```
 * #### Type of return value
 ```long```
 * #### Info
 Returns the last modified time as a Unix timestamp in seconds. Example: ```1477384099```
 * #### Usage
 ```javascript
-console.log(AnkiDroidJS.ankiGetCardMod());
+console.log(api.ankiGetCardMod());
 ```
 
 
 ## Card Type
 * #### Name 
-```AnkiDroidJS.ankiGetCardType()```
+```api.ankiGetCardType()```
 * #### Type of return value
 ```int```
 * #### Info
@@ -486,12 +463,12 @@ Returns card type
 ```
 * #### Usage
 ```javascript
-console.log(AnkiDroidJS.ankiGetCardType());
+console.log(api.ankiGetCardType());
 ```
 
 ## Queue
 * #### Name
-```AnkiDroidJS.ankiGetCardQueue()```
+```api.ankiGetCardQueue()```
 * #### Type of return value
 ```int```
 * #### Info
@@ -506,12 +483,12 @@ console.log(AnkiDroidJS.ankiGetCardType());
 ```
 * #### Usage
 ```javascript
-console.log(AnkiDroidJS.ankiGetCardQueue());
+console.log(api.ankiGetCardQueue());
 ```
 
 ## Card Left
 * #### Name 
-```AnkiDroidJS.ankiGetCardLeft()```
+```api.ankiGetCardLeft()```
 * #### Type of return value
 ```int```
 * #### Info
@@ -522,12 +499,12 @@ console.log(AnkiDroidJS.ankiGetCardQueue());
 ```
 * #### Usage
 ```javascript
-console.log(AnkiDroidJS.ankiGetCardLeft());
+console.log(api.ankiGetCardLeft());
 ```
 
 ## Due
 * #### Name 
-```AnkiDroidJS.ankiGetCardDue()```
+```api.ankiGetCardDue()```
 * #### Type of return value
 ```long```
 * #### Info
@@ -539,60 +516,60 @@ learning: integer timestamp
 ```
 * #### Usage
 ```javascript
-console.log(AnkiDroidJS.ankiGetCardDue());
+console.log(api.ankiGetCardDue());
 ```
 
 ## Interval
 * #### Name
-```AnkiDroidJS.ankiGetCardInterval()```
+```api.ankiGetCardInterval()```
 * #### Type of return value
 ```int```
 * #### Info
 interval (used in SRS algorithm). Negative = seconds, positive = days
 * #### Usage
 ```javascript
-console.log(AnkiDroidJS.ankiGetCardInterval());
+console.log(api.ankiGetCardInterval());
 ```
 
 ## Card Ease Factor
 * #### Name 
-```AnkiDroidJS.ankiGetCardFactor()```
+```api.ankiGetCardFactor()```
 * #### Type of return value
 ```int```
 * #### Info
 Return ease factor of the card in permille (parts per thousand)
 * #### Usage
 ```javascript
-console.log(AnkiDroidJS.ankiGetCardFactor());
+console.log(api.ankiGetCardFactor());
 ```
 
 ## Review 
 * #### Name
-```AnkiDroidJS.ankiGetCardReps()```
+```api.ankiGetCardReps()```
 * #### Type of return value
 ```int```
 * #### Info
 Return number of reviews made on current card
 * #### Usage
 ```javascript
-console.log(AnkiDroidJS.ankiGetCardReps());
+console.log(api.ankiGetCardReps());
 ```
 
 ## Lapses
 * #### Name
-```AnkiDroidJS.ankiGetCardLapses()```
+```api.ankiGetCardLapses()```
 * #### Type of return value
 ```int```
 * #### Info 
 Return number of times the card went from a "was answered correctly" 
 * #### Usage
 ```javascript
-console.log(AnkiDroidJS.ankiGetCardLapses());
+console.log(api.ankiGetCardLapses());
 ```
 
 ## Original Due
 * #### Name 
-```AnkiDroidJS.ankiGetCardODue()```
+```api.ankiGetCardODue()```
 * #### Type of return value
 ```long```
 * #### Info
@@ -603,29 +580,29 @@ original due: In filtered decks, it's the original due date that the card had be
 ```
 * #### Usage
 ```javascript
-console.log(AnkiDroidJS.ankiGetCardODue());
+console.log(api.ankiGetCardODue());
 ```
 
 ## Deck ID of home deck if filtered
 * #### Name 
-```AnkiDroidJS.ankiGetCardODid()```
+```api.ankiGetCardODid()```
 * #### Type of return value
 ```long```
 * #### Info
 Returns the ID of the home deck for the card if it is filtered, or ```0``` if not filtered. Example: ```1595967594978```
 * #### Usage
 ```javascript
-console.log(AnkiDroidJS.ankiGetCardODid());
+console.log(api.ankiGetCardODid());
 ```
 
 ## Get next time for review in WebView
 
 * #### Name 
 ```js
-AnkiDroidJS.ankiGetNextTime1()
-AnkiDroidJS.ankiGetNextTime2()
-AnkiDroidJS.ankiGetNextTime3()
-AnkiDroidJS.ankiGetNextTime4()
+api.ankiGetNextTime1()
+api.ankiGetNextTime2()
+api.ankiGetNextTime3()
+api.ankiGetNextTime4()
 ```
 * #### Type of return value
 ```String```
@@ -633,23 +610,23 @@ AnkiDroidJS.ankiGetNextTime4()
 Return time for next review. Time at answer buttons (Again/Hard/Good/Easy/). It can be used to hide button if returned string is empty.
 * #### Usage
 ```javascript
-console.log(AnkiDroidJS.ankiGetNextTime1());
-console.log(AnkiDroidJS.ankiGetNextTime2());
-console.log(AnkiDroidJS.ankiGetNextTime3());
-console.log(AnkiDroidJS.ankiGetNextTime4());
+console.log(api.ankiGetNextTime1());
+console.log(api.ankiGetNextTime2());
+console.log(api.ankiGetNextTime3());
+console.log(api.ankiGetNextTime4());
 ```
 
 ## Open card browser and search with query
 * #### Name
 ```js
-AnkiDroidJS.ankiSearchCard(query)
+api.ankiSearchCard(query)
 ```
 * #### Info
 From reviewer UI, open Card browser and search for cards using the query
 
 * #### Usage
 ```html
-<button onclick="AnkiDroidJS.ankiSearchCard('deck:\"test\" {{hanzi}}')">Search this in Card browser</button>
+<button onclick="api.ankiSearchCard('deck:\"test\" {{hanzi}}')">Search this in Card browser</button>
 ```
 View more examples in the PR [#9247](https://github.com/ankidroid/Anki-Android/pull/9247)
 
@@ -661,7 +638,7 @@ Synthesizes speech from text for immediate playback. The JS API is implemented o
 
 ## Select TTS language
 * #### Name
-```AnkiDroidJS.ankiTtsSetLanguage(Locale)```
+```api.ankiTtsSetLanguage(Locale)```
 
 * #### Parameters
 `loc`
@@ -686,13 +663,13 @@ Read more [TextToSpeech#setLanguage](https://developer.android.com/reference/and
 
 * #### Usage
 ```javascript
-AnkiDroidJS.ankiTtsSetLanguage('en-US');
+api.ankiTtsSetLanguage('en-US');
 ```
 Change `en-US` to desired language.
 
 ## Speak
 * #### Name
-`AnkiDroidJS.ankiTtsSpeak(text)`
+`api.ankiTtsSpeak(text)`
 
 * #### Parameters
 `text`
@@ -719,18 +696,18 @@ Read More [TextToSpeech#speak(str)](https://developer.android.com/reference/andr
 
 * #### Usage
 ```js
-AnkiDroidJS.ankiTtsSpeak(text)
+api.ankiTtsSpeak(text)
 ```
 
 If you add `1` to the second argument, it will wait until the previous Speak ends before speaking
 ```js
-AnkiDroidJS.ankiTtsSpeak(text, 1)
+api.ankiTtsSpeak(text, 1)
 ```
 
 
 ## Set TTS speed
 * #### Name
-`AnkiDroidJS.ankiTtsSetSpeechRate(float)`
+`api.ankiTtsSetSpeechRate(float)`
 
 * #### Parameters
 `speechRate`	
@@ -750,12 +727,12 @@ Read More [TextToSpeech#setSpeechRate(float)](https://developer.android.com/refe
 
 * #### Usage
 ```js
-AnkiDroidJS.ankiTtsSetSpeechRate(0.8)
+api.ankiTtsSetSpeechRate(0.8)
 ```
 
 ## Set TTS pitch
 * #### Name 
-`AnkiDroidJS.ankiTtsSetPitch(float)`
+`api.ankiTtsSetPitch(float)`
 
 * #### Parameters
 `pitch`	
@@ -775,12 +752,12 @@ Read more [TextToSpeech#setPitch(float)](https://developer.android.com/reference
 
 * #### Usage
 ```js
-AnkiDroidJS.ankiTtsSetPitch(1.1)
+api.ankiTtsSetPitch(1.1)
 ```
 
 ## Checks whether the TTS engine is busy speaking
 * #### Name 
-`AnkiDroidJS.ankiTtsIsSpeaking()`
+`api.ankiTtsIsSpeaking()`
 
 * #### Type of return value
 `boolean`
@@ -792,12 +769,12 @@ Read more[TextToSpeech#isSpeaking()](https://developer.android.com/reference/and
 
 * #### Usage
 ```js
-let isSpeaking = AnkiDroidJS.ankiTtsIsSpeaking();
+let isSpeaking = api.ankiTtsIsSpeaking();
 ```
 
 ## Stop speech
 * #### Name 
-`AnkiDroidJS.ankiTtsStop()`
+`api.ankiTtsStop()`
 
 * #### Type of return value
 `int`
@@ -814,7 +791,7 @@ Read more [TextToSpeech#stop()](https://developer.android.com/reference/android/
 
 * #### Usage
 ```js
-AnkiDroidJS.ankiTtsStop()
+api.ankiTtsStop()
 ```
 
 View more in [PR #8812](https://github.com/ankidroid/Anki-Android/pull/8812)
@@ -874,7 +851,7 @@ Front/Back HTML
 <!----------->
 
 <script>
-        var cardCount = parseInt(AnkiDroidJS.ankiGetNewCardCount()) + parseInt(AnkiDroidJS.ankiGetLrnCardCount()) + parseInt(AnkiDroidJS.ankiGetRevCardCount());
+        var cardCount = parseInt(api.ankiGetNewCardCount()) + parseInt(api.ankiGetLrnCardCount()) + parseInt(api.ankiGetRevCardCount());
 
         var totalCardCount = 1;
         if (Persistence.isAvailable()) {
@@ -946,11 +923,11 @@ Add this to front/Back Side
    if (isAndroidWebview) {
         // Available only to AnkiDroid app only.
 
-	document.getElementById("newCard").innerText = AnkiDroidJS.ankiGetNewCardCount();
-        document.getElementById("learnCard").innerText = AnkiDroidJS.ankiGetLrnCardCount();
-        document.getElementById("reviewCard").innerText = AnkiDroidJS.ankiGetRevCardCount();
+	document.getElementById("newCard").innerText = api.ankiGetNewCardCount();
+        document.getElementById("learnCard").innerText = api.ankiGetLrnCardCount();
+        document.getElementById("reviewCard").innerText = api.ankiGetRevCardCount();
 
-        var t = AnkiDroidJS.ankiGetETA();
+        var t = api.ankiGetETA();
         document.getElementById("timeID").innerHTML = t + " mins.";
    }  
  } else {
@@ -1029,3 +1006,4 @@ The implementation of above functionality can be found in this github repo.
 <br>[#9247 JS API to open card browser and search with query](https://github.com/ankidroid/Anki-Android/pull/9247)
 <br>[#9245 New JS API for bury & suspend card and bury & suspend note and tag card](https://github.com/ankidroid/Anki-Android/pull/9245)
 <br>[#8812 New JavaScript api for TTS](https://github.com/ankidroid/Anki-Android/pull/8812)
+<br>[#14564 convert synchronous js api to asynchronous and remove js interface](https://github.com/ankidroid/Anki-Android/pull/14564)
