@@ -80,35 +80,15 @@ In style.css
    color: var(--text-color1);
 }
 ```
-In Front/Back side of card
-```html
-<div class="title">Question 1</div>
-```
-Now turning on night mode automatically change the text color. 
 
-#### To access color in Front/Back side of card
+#### To access the above color in JavaScript
 
-```css
-.card {
-   --text-color1: black;
-}
-
-.card.night_mode {
-   --text-color1: white;
-}
-
-.text {
-   color: var(--text-color1);
-}
-```
-
-Now in JavaScript (Front/Back side of card)
 ```html
 <div class="text">Some Text</div>
 
 <script>
 
-var text_color = getComputedStyle(document.querySelector(".text")).color;
+var text_color = getComputedStyle(document.querySelector(".title")).color;
 console.log(text_color);
 
 </script>
