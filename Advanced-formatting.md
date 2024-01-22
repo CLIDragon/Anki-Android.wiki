@@ -57,7 +57,7 @@ If you prefer to use the "replay audio" action in the menu, and have the play bu
 ```
 
 ### Customize night-mode colors
-AnkiDroid contains a very basic color inverter that e.g. changes white to black and black to white when night mode is enabled. If you prefer to disable the inverter and setup your own colors, you should include a `.night_mode` class in your styling. For example, the following will use a dark grey background instead of black when night mode is enabled. Note that contrary to the other examples on this page [there should *not* be a space between the `.card` and `.night_mode` classes](https://css-tricks.com/multiple-class-id-selectors/):
+To setup your own colors, you should include a `.night_mode` class in your styling. For example, the following will use a dark grey background instead of black when night mode is enabled. Note that contrary to the other examples on this page [there should *not* be a space between the `.card` and `.night_mode` classes](https://css-tricks.com/multiple-class-id-selectors/):
 
 ```css
 .card.night_mode {
@@ -114,22 +114,6 @@ console.log(text_color);
 </script>
 ```
 
-### Invert color of images in night-mode
-The default color inversion algorithm does not affect images, with the consequence that images which have a transparent background and black lines will end up appearing invisible when night-mode is enabled. If you would like the color of images to be inverted when using night mode, you can set the following CSS selectors in addition to the `.card.night_mode` styling mentioned above. Note that these filters will generally only work on Android 4.4+.
-
-```css
-.night_mode img {
- filter: invert(1); -webkit-filter:invert(1);
-}
-```
-
-Alternatively, if you only want images with a certain class to be inverted (for instance LaTeX images), then you can specify that class name instead of `img`:
-
-```css
-.night_mode .latex {
- filter: invert(1); -webkit-filter:invert(1);
-}
-```
 
 ### Hide the input box on cards using the "type in the answer" feature
 ```css
