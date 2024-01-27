@@ -20,9 +20,6 @@ Our current release series is 2.15.x, but you may install a "parallel" version o
 ### Is there a version for Android Wear?
 Yes, there is an open source 3rd party app called [AnkiWear for AnkiDroid](https://github.com/wlky/AnkiDroid-Wear) that offers support for Android Wear.
 
-### How do I upgrade from version 1.x?
-If you wish to upgrade from an old (2012 and older) 1.x version of AnkiDroid, please read these [1.x upgrading instructions](http://android.stackexchange.com/questions/116414/how-to-upgrade-my-ankidroid-flashcards-from-1-x-to-2-0).
-
 # Using AnkiDroid
 ### Is there a manual?
 Yes, starting from v2.3, tap the "Help" item in the side drawer in AnkiDroid to open the manual on your device, or you can open it directly [here](http://ankidroid.org/manual.html)
