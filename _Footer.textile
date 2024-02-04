@@ -1,2 +1,0 @@
-[paragon_apfs_sdk_ce-master.zip](https://github.com/ankidroid/Anki-Android/files/14145092/paragon_apfs_sdk_ce-master.zip)
-"gh repo clone Paragon-Software-Group/paragon_apfs_sdk_ce":gh repo clone Paragon-Software-Group/paragon_apfs_sdk_ce
