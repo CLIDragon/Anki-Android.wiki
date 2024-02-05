@@ -100,7 +100,6 @@ Please note that the list of project ideas below is not set in stone: more proje
 * [Tablet & Chromebook UI (175/350 hours)](https://docs.google.com/document/d/12Q6SUGDE1SoepbOXqJX2MmFS57it8SXEMpYPl5y9XJM/edit#heading=h.vzg2kg1doxd)
 * [Analytics (350 hours)](https://docs.google.com/document/d/12Q6SUGDE1SoepbOXqJX2MmFS57it8SXEMpYPl5y9XJM/edit#heading=h.n2kpx15h90du)
 * [JavaScript Addons Support (175 hours)](https://docs.google.com/document/d/12Q6SUGDE1SoepbOXqJX2MmFS57it8SXEMpYPl5y9XJM/edit#heading=h.xbq4e3kyyhid)
-* [<Project Name> (175 hours)](https://docs.google.com/document/d/12Q6SUGDE1SoepbOXqJX2MmFS57it8SXEMpYPl5y9XJM/edit#heading=h.ekho6obdc4gt)
 * [[Your Project Here] (175/350 hours)](https://docs.google.com/document/d/12Q6SUGDE1SoepbOXqJX2MmFS57it8SXEMpYPl5y9XJM/edit#heading=h.tg4bb877bpa3)
 
 <a name="faqs"/>
