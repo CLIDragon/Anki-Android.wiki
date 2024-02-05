@@ -97,8 +97,6 @@ Please note that the list of project ideas below is not set in stone: more proje
 
 Expected ideas list will be updated.
 
-[In progress](https://docs.google.com/document/d/12Q6SUGDE1SoepbOXqJX2MmFS57it8SXEMpYPl5y9XJM)
-
 <a name="faqs"/>
 
 ## FAQs
