@@ -95,12 +95,9 @@ The following is a list of AnkiDroid's 2024 GSoC project ideas. You are welcome 
 
 Please note that the list of project ideas below is not set in stone: more projects may be added later, and some project descriptions may also change a bit, so check back regularly. In addition, the mentor assignments listed below are provisional, and may change depending on which proposals are eventually accepted.
 
-* [Note Editor: Note Type Preview (175 hours)](https://docs.google.com/document/d/12Q6SUGDE1SoepbOXqJX2MmFS57it8SXEMpYPl5y9XJM/edit#heading=h.vmcdl07u9c0x)
-* [Note Editor: Instant Add Note Editor (175 hours)](https://docs.google.com/document/d/12Q6SUGDE1SoepbOXqJX2MmFS57it8SXEMpYPl5y9XJM/edit#heading=h.ap46tbfvbjs7)
-* [Tablet & Chromebook UI (175/350 hours)](https://docs.google.com/document/d/12Q6SUGDE1SoepbOXqJX2MmFS57it8SXEMpYPl5y9XJM/edit#heading=h.vzg2kg1doxd)
-* [Analytics (350 hours)](https://docs.google.com/document/d/12Q6SUGDE1SoepbOXqJX2MmFS57it8SXEMpYPl5y9XJM/edit#heading=h.n2kpx15h90du)
-* [JavaScript Addons Support (175 hours)](https://docs.google.com/document/d/12Q6SUGDE1SoepbOXqJX2MmFS57it8SXEMpYPl5y9XJM/edit#heading=h.xbq4e3kyyhid)
-* [[Your Project Here] (175/350 hours)](https://docs.google.com/document/d/12Q6SUGDE1SoepbOXqJX2MmFS57it8SXEMpYPl5y9XJM/edit#heading=h.tg4bb877bpa3)
+Expected ideas list will be updated.
+
+[In progress](https://docs.google.com/document/d/12Q6SUGDE1SoepbOXqJX2MmFS57it8SXEMpYPl5y9XJM)
 
 <a name="faqs"/>
 
