@@ -1,42 +1,149 @@
 ## JavaScript API for calling native AnkiDroid functions inside WebView
 
-*Audience: This page is for deck developer.*
+*This page is an advanced feature, designed for deck developers*
 
-This api allow deck developer to add functionality to cards that can call native functions defined in AnkiDroid. This can be used to design whole new layout for buttons, cards info, top bar card counts, mark, flag etc. 
-<br> View this files also for additional information.
-<br>[AbstractFlashcardViewer.java](https://github.com/ankidroid/Anki-Android/blob/main/AnkiDroid/src/main/java/com/ichi2/anki/AbstractFlashcardViewer.java#L3404)
-<br>[js-api.js](https://github.com/ankidroid/Anki-Android/blob/main/AnkiDroid/src/main/assets/scripts/js-api.js#L12)
-
-## API return values
-
-In all cases where an API defined below will return a value, it is possible the values are effectively "undefined" because they don't make sense in the context. A specific example is that an "ETA" for study time does not make sense in the Previewer. In these cases the return value will always be *type-safe* for use in following code to protect against javascript programming errors, but you should always check the return values themselves to ensure they make sense. In those cases, the "default" return values you will receive are "unknown" for string, -1 for number, and false for boolean. Arrays and Objects will be empty ([] and {} respectively). 
-
-## Initialize 
-If api is not initialized, then api will not be called. Now each api become asynchronous and each api needs to be called using api object.
-
-* #### Name
-```javascript
-var api = new AnkiDroidJS(jsApiContract);
-```
-* #### Info
-For using these functions, api version and developer contact must be provided.
 The current api version is ```0.0.2```.
 
-* #### Usage 
+This api allows deck developer to add functionality to cards that can call native functions defined in AnkiDroid. This can be used to design  new layouts for buttons, cards info, top bar card counts, mark, flag etc. 
 
-```javascript
+Additional information:
+* [AbstractFlashcardViewer.java](https://github.com/ankidroid/Anki-Android/blob/main/AnkiDroid/src/main/java/com/ichi2/anki/AbstractFlashcardViewer.java#L3404)
+* [js-api.js](https://github.com/ankidroid/Anki-Android/blob/main/AnkiDroid/src/main/assets/scripts/js-api.js#L12)
+
+
+## API Setup 
+
+The API must be initialized before use. You **must** provide a developer contact before using the API. Your contact details are shown to users if breaking changes are made to the API.
+
+```html
 <script>
-   var jsApiContract = { "version": "0.0.2", "developer": /* your email here */ };
+   // A debug console is strongly recommended: https://github.com/ankidroid/Anki-Android/wiki/Development-Guide#html-javascript-inspection
+   var jsApiContract = { version: "0.0.2", developer: /* your email here */ };
    var api = new AnkiDroidJS(jsApiContract);
 </script>
 ```
+
+### Responses
+
+API responses return an API Result wrapped in a Promise. Pseudocode:
+
+```typescript
+type ApiResult = { success: boolean, value: boolean | string | number | any[] | any }
+type ApiResponse = Promise<ApiResultData>
+```
+
+On success, `response.value` is usable.
+
+```html
+<script>
+   // A debug console is strongly recommended: https://github.com/ankidroid/Anki-Android/wiki/Development-Guide#html-javascript-inspection
+   var jsApiContract = { version: "0.0.2", developer: /* your email here */ };
+   var api = new AnkiDroidJS(jsApiContract);
+   api.ankiGetCardDid().then(response => console.log(response)); // {success: true, value: '1707102058557'}
+   // or use await in an IIFE (https://developer.mozilla.org/en-US/docs/Glossary/IIFE): 
+   (async function() {
+       console.log(await api.ankiGetCardDid()); // {success: true, value: '1707102058557'}
+   })();
+   // the response may not need to be accessed
+   api.ankiShowToast("Hello Anki!");
+</script>
+```
+
+#### Failures 
+
+Expect API failures, these are most likely to occur when functions are not available in the Previewer (e.g. `ankiGetETA()`), but will also occur when breaking API changes are made. 
+
+When a failure occurs, type-safe default values are provided in `ApiResult.value`, along with `{ success: false }`
+
+```javascript
+invalidApi.ankiGetCardDid("").then(x => console.log(x)) // {success: false, value: '-1'}
+```
+
+* `boolean` => `false`
+* `number` => `-1`
+* `string` => `"unknown"`
+* `array` => `[]`
+* `object` => `{}`
+
+# API Methods
+
+A list of all methods can be obtained with `console.log(Object.keys(jsApiList).sort().join("\r\n"))`
+
+<details>
+
+<summary>Full listing (61 methods)</summary>
+```
+ankiAnswerEase1
+ankiAnswerEase2
+ankiAnswerEase3
+ankiAnswerEase4
+ankiBuryCard
+ankiBuryNote
+ankiEnableHorizontalScrollbar
+ankiEnableVerticalScrollbar
+ankiGetCardDid
+ankiGetCardDue
+ankiGetCardFactor
+ankiGetCardFlag
+ankiGetCardId
+ankiGetCardInterval
+ankiGetCardLapses
+ankiGetCardLeft
+ankiGetCardMark
+ankiGetCardMod
+ankiGetCardNid
+ankiGetCardODid
+ankiGetCardODue
+ankiGetCardQueue
+ankiGetCardReps
+ankiGetCardType
+ankiGetDeckName
+ankiGetETA
+ankiGetLrnCardCount
+ankiGetNewCardCount
+ankiGetNextTime1
+ankiGetNextTime2
+ankiGetNextTime3
+ankiGetNextTime4
+ankiGetRevCardCount
+ankiIsActiveNetworkMetered
+ankiIsDisplayingAnswer
+ankiIsInFullscreen
+ankiIsInNightMode
+ankiIsTopbarShown
+ankiMarkCard
+ankiResetProgress
+ankiSearchCard
+ankiSearchCardWithCallback
+ankiSetCardDue
+ankiShowAnswer
+ankiShowNavigationDrawer
+ankiShowOptionsMenu
+ankiShowToast
+ankiSttSetLanguage
+ankiSttStart
+ankiSttStop
+ankiSuspendCard
+ankiSuspendNote
+ankiToggleFlag
+ankiTtsFieldModifierIsAvailable
+ankiTtsIsSpeaking
+ankiTtsSetLanguage
+ankiTtsSetPitch
+ankiTtsSetSpeechRate
+ankiTtsSpeak
+ankiTtsStop
+```
+
+</details>
+
 ## Show Answer
 * #### Name
 ```showAnswer()```
 * #### Info
 When a card is shown, only the question is shown at first. So use this to perform show answer click through JS.
 * #### Usage 
-```javascript
+```hmtl
 <button onclick="showAnswer();">Show Answer From JavaScript</button>
 ```
 ## Again/Hard/Good/Easy
@@ -234,7 +341,7 @@ In full screen, a button can be added to show side navigation drawer.
 Show Android Toast message 
 * #### Usage
 ```javascript
-ankiShowToast("This message will shown in reveiwer");
+ankiShowToast("This message will shown in reviewer");
 ```
 
 
