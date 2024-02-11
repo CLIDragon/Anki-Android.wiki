@@ -71,7 +71,8 @@ A list of all methods can be obtained with `console.log(Object.keys(jsApiList).s
 
 <details>
 
-<summary>Full listing (61 methods)</summary>
+<summary><h2>Full listing</h2></summary>
+
 ```
 ankiAnswerEase1
 ankiAnswerEase2
