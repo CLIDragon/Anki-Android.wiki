@@ -1,5 +1,5 @@
 ## Main documentation
-The main AnkiDroid documentation is hosted on [ankidroid.org](ankidroid.org). Translations and corrections can be submitted to the [ankidroiddocs github page](https://github.com/ankidroid/ankidroiddocs).
+The main AnkiDroid documentation is hosted on [ankidroid.org](https://ankidroid.org). Translations and corrections can be submitted to the [ankidroiddocs github page](https://github.com/ankidroid/ankidroiddocs).
 
 * [Official user manual](https://ankidroid.org/docs/manual.html)
 * [Bug reports and feature requests](https://ankidroid.org/docs/help.html)
