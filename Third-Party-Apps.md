@@ -52,3 +52,6 @@ A Japanese dictionary that shows translations as an overlay over the current scr
 
 ### [Smart Book](https://play.google.com/store/apps/details?id=com.kursx.smartbook)
 Smart Book allows you to read books in any foreign language. It provides the ability to translate any word in one click. Supports automatic synchronization of saved words with Anki.
+
+### [AnkiDroid Companion](https://github.com/unalkalkan/AnkiDroid-Companion)
+AnkiDroid Companion is an extension app designed to enhance the functionality of the AnkiDroid flashcard app. Currently, it provides convenient access to AnkiDroid's Card Practicing feature via permanent notifications without the need to open the app itself. In future, we plan to add home screen and lock screen widgets to practice cards.
