@@ -6,11 +6,15 @@ seems to perform upgrades to the database when opening it to improve performance
 The `schemaXX_upgrade.sql` files indicate what each upgrade does. Here are explantions for each of those files:
 
 # schema17_upgrade.sql
-additional fields (db term, not Anki's fields) for the `tags` table.
+Additional fields (db term, not Anki's fields) for the `tags` table.
 # schema15_upgrade.sql
-new tables `FIELDS`, `templates`, `notetypes`, `decks`
+New tables `FIELDS`, `templates`, `notetypes`, `decks`
 # schema14_upgrade.sql
-new tables `deck_config`, `config`, and `tags` to replace the corresponding fields in the `col` table.
+New tables `deck_config`, `config`, and `tags` to replace the corresponding fields in the `col` table.
+
+## deck_config
+
+* `config` - Contains a protobuf encoded blob
 
 # Theories
 I almost exclusively review on AnkiDroid and so I'm on db version 11 and can't confirm these:
