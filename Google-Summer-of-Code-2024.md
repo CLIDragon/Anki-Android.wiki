@@ -1,3 +1,7 @@
+## Ideas List
+
+https://docs.google.com/document/d/12Q6SUGDE1SoepbOXqJX2MmFS57it8SXEMpYPl5y9XJM
+
 ## Table Of Content 
 * [What is Google Summer of Code?](#what_is_gsoc)  
 * [Contributors Guide](#contributors) 
