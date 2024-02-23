@@ -2,7 +2,7 @@
 
 https://docs.google.com/document/d/12Q6SUGDE1SoepbOXqJX2MmFS57it8SXEMpYPl5y9XJM
 
-## Table Of Content 
+## Table Of Contents
 * [What is Google Summer of Code?](#what_is_gsoc)  
 * [Contributors Guide](#contributors) 
 * [Getting started](#getting_started) 
@@ -14,9 +14,9 @@ https://docs.google.com/document/d/12Q6SUGDE1SoepbOXqJX2MmFS57it8SXEMpYPl5y9XJM
 * [FAQs](#faqs) 
 
 
-AnkiDroid has applied to participate in [Google Summer Of Code](https://summerofcode.withgoogle.com/)! GSoC is a global program which offers non-experienced contributors (and, historically, post-secondary students) the opportunity to discover and work with open-source organizations. The contributions are supported by a stipend. Contributors work closely with one or more mentors from an open-source organization to implement either a project idea by the organization, or a proposal of their own. You might be interested in our GSoC info pages from previous years: [2022](https://github.com/ankidroid/Anki-Android/wiki/Google-Summer-of-Code-2022)
+AnkiDroid is participating in [Google Summer Of Code 2024](https://summerofcode.withgoogle.com/)! GSoC is a global program which offers non-experienced contributors (and, historically, post-secondary students) the opportunity to discover and work with open-source organizations. The contributions are supported by a stipend. Contributors work closely with one or more mentors from an open-source organization to implement either a project idea by the organization, or a proposal of their own. You might be interested in our GSoC info pages from previous years: [2022](https://github.com/ankidroid/Anki-Android/wiki/Google-Summer-of-Code-2022); [2021](https://github.com/ankidroid/Anki-Android/wiki/Google-Summer-of-Code-2021) 
 
-In order to receive updates about GSoC at Ankidroid, please subscribe to the AnkiDroid GSoC Announce mailing list and join the [Discord](https://discord.com/invite/qjzcRTx),
+In order to receive updates about GSoC at Ankidroid, please join our [Discord](https://discord.com/invite/qjzcRTx),
 
 Also, please note that acceptance into GSoC isn't a prerequisite for becoming an AnkiDroid contributor. The AnkiDroid project is run by the community for the community, and we welcome any contributors, you can start contributing immediately if you desire so. For the sake of transparency, we are all [volunteers](https://github.com/ankidroid/Anki-Android/wiki/OpenCollective-Payment-Process) here and if you participate now, it's as a volunteer, it does not guarantee, even implicitly, that you will be selected for GSoC.
 
@@ -46,18 +46,15 @@ GSoC FAQ
 
 ## Getting started
 If you're interested in applying to work with AnkiDroid for GSoC, please follow these steps:
-1. Sign up to the Ankidroid's mailing list in order to receive important notifications about AnkiDroid organization,
-1. Get better understanding of what AnkiDroid Orgniazation is all about by taking look at link,
-1. Read and follow the instructions in the contributors' guide carefully contributions guide link
-1. It would be advisable to start contribution in Ankidroid to get familiar with the contribution process. This will help us get an idea of what it's like to work with you — e.g. how independent, resourceful, responsive, etc. you are. It will also help you get a better understanding of the codebase, so that you can write a good and detailed project proposal.
-1. Once you've merged at least 2(or may be 1) pull requests, you will be added the contributor's role and be officially onboarded as participant! This step is a prerequisite to applying for GSoC.
-1. Now, you can select one or more GSoC projects that you're most interested in and write your project proposal! We'll add more details to this point if AnkiDroid is officially accepted into GSoC.
+1. Sign up to AnkiDroid's [Discord](https://discord.gg/qjzcRTx) [`#ankidroid-gsoc`] in order to receive important notifications about GSoC
+1. Get better understanding of what AnkiDroid Orgniazation is all about by taking look at our [README](https://github.com/ankidroid/Anki-Android#ankidroid) and [Development Guide](https://github.com/ankidroid/Anki-Android/wiki/Development-Guide)
+1. It is recommended to start contributing to AnkiDroid to get familiar with the contribution process. This will help us get an idea of what it's like to work with you — e.g. how independent, resourceful, responsive, etc. you are. It will also help you get a better understanding of the codebase, so that you can write a good and detailed project proposal.
+1. Once you've merged your first pull requests, you will be assigned the `AnkiDroid Contributor` role and be officially onboarded as participant! This step is a prerequisite to applying for GSoC.
+1. You can now select one or more [GSoC projects](https://docs.google.com/document/d/12Q6SUGDE1SoepbOXqJX2MmFS57it8SXEMpYPl5y9XJM) that you're most interested in and [write your project proposal](#template)!
 
 <a name="timeline"/>
 
 ## Dates and Deadlines
-* **Jan 22 - Feb 6**: Mentoring organizations apply
-* **Feb 21**: Mentoring organizations are announced
 * **March 18 - Apr 2**: GSoC contributor application period
 * **May 1**: Accepted GSoC contributors are announced
 * **May 1 - May 26**: Community bonding period
@@ -125,4 +122,4 @@ A: Try to work on [good first issues](https://github.com/ankidroid/Anki-Android/
 
 **Q: How many people is AnkiDroid planning to mentor this year?**
 
-A: 4
+A: 2
