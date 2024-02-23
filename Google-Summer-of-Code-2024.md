@@ -1,8 +1,7 @@
-## Ideas List
+<details>
 
-https://docs.google.com/document/d/12Q6SUGDE1SoepbOXqJX2MmFS57it8SXEMpYPl5y9XJM
+<summary><h2>Table Of Contents</h2></summary>
 
-## Table Of Contents
 * [What is Google Summer of Code?](#what_is_gsoc)  
 * [Contributors Guide](#contributors) 
 * [Getting started](#getting_started) 
@@ -13,6 +12,20 @@ https://docs.google.com/document/d/12Q6SUGDE1SoepbOXqJX2MmFS57it8SXEMpYPl5y9XJM
 * [Project Ideas list](#project_list) 
 * [FAQs](#faqs) 
 
+</details>
+
+<details>
+
+<summary><h2>External Links</h2></summary>
+
+* [AnkiDroid - Ideas List](https://docs.google.com/document/d/12Q6SUGDE1SoepbOXqJX2MmFS57it8SXEMpYPl5y9XJM)
+* [AnkiDroid - Discord](https://discord.gg/qjzcRTx) [`#ankidroid-gsoc`]
+* [AnkiDroid - GSoC Proposal Template](https://docs.google.com/document/d/1zDRFZDylhi-xrlGwZ9xp2vUDxQ49JyHkmbVuyNwLPxo/edit?usp=sharing)
+* [AnkiDroid - GSoC Selection Process](https://docs.google.com/document/d/1qNFsEJBM2BL_NXChsA3dRv6vhcLZjZOXOiMmgRdIEJM/edit?usp=sharing)
+* [Google - GSoC Resources](https://developers.google.com/open-source/gsoc/resources/)
+  * [GSoC Timeline](https://developers.google.com/open-source/gsoc/timeline)
+
+</details>
 
 AnkiDroid is participating in [Google Summer Of Code 2024](https://summerofcode.withgoogle.com/)! GSoC is a global program which offers non-experienced contributors (and, historically, post-secondary students) the opportunity to discover and work with open-source organizations. The contributions are supported by a stipend. Contributors work closely with one or more mentors from an open-source organization to implement either a project idea by the organization, or a proposal of their own. You might be interested in our GSoC info pages from previous years: [2022](https://github.com/ankidroid/Anki-Android/wiki/Google-Summer-of-Code-2022); [2021](https://github.com/ankidroid/Anki-Android/wiki/Google-Summer-of-Code-2021) 
 
@@ -28,11 +41,11 @@ Also, please note that acceptance into GSoC isn't a prerequisite for becoming an
 <a name="contributors"/>
 
 # Contributors
-Potential candidates should take a look at the guidelines on how to contribute to AnkiDroid:
-Google Summer of Code contributor guide
-Google's list of resources
-GSoC FAQ
+Potential candidates should take a look at the guidelines on how to contribute to AnkiDroid
 
+<details>
+
+<summary>Contribution links & advice</summary>
 
 * [GSOC Student Advice](https://developers.google.com/open-source/gsoc/faq#what_are_the_eligibility_requirements_for_participation)
 * [GSOC Student Guide](https://google.github.io/gsocguides/student/)
@@ -41,6 +54,8 @@ GSoC FAQ
 * [Contribution Guide](https://github.com/ankidroid/Anki-Android/wiki/Contributing)
 * [Code Style](https://github.com/ankidroid/Anki-Android/wiki/Code-style)
 
+
+</details>
 
 <a name="getting_started"/>
 
@@ -64,7 +79,7 @@ If you're interested in applying to work with AnkiDroid for GSoC, please follow 
 * **May 27 - Aug 26**: GSoC contributors enjoy the summer by contributing code to their projects
 * **Sep 3 - Nov 4**: Extension period for GSoC coding (for projects with extended deadlines)
 
-Read more [GSoC Timeline](https://developers.google.com/open-source/gsoc/timeline)
+* [Google - GSoC Timeline](https://developers.google.com/open-source/gsoc/timeline)
 
 <a name="template"/>
 
