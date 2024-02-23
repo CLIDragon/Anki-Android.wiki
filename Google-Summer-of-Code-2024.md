@@ -47,10 +47,13 @@ GSoC FAQ
 ## Getting started
 If you're interested in applying to work with AnkiDroid for GSoC, please follow these steps:
 1. Sign up to AnkiDroid's [Discord](https://discord.gg/qjzcRTx) [`#ankidroid-gsoc`] in order to receive important notifications about GSoC
-1. Get better understanding of what AnkiDroid Orgniazation is all about by taking look at our [README](https://github.com/ankidroid/Anki-Android#ankidroid) and [Development Guide](https://github.com/ankidroid/Anki-Android/wiki/Development-Guide)
-1. It is recommended to start contributing to AnkiDroid to get familiar with the contribution process. This will help us get an idea of what it's like to work with you — e.g. how independent, resourceful, responsive, etc. you are. It will also help you get a better understanding of the codebase, so that you can write a good and detailed project proposal.
-1. Once you've merged your first pull requests, you will be assigned the `AnkiDroid Contributor` role and be officially onboarded as participant! This step is a prerequisite to applying for GSoC.
-1. You can now select one or more [GSoC projects](https://docs.google.com/document/d/12Q6SUGDE1SoepbOXqJX2MmFS57it8SXEMpYPl5y9XJM) that you're most interested in and [write your project proposal](#template)!
+1. Understand what AnkiDroid is all about by taking a look at our [README](https://github.com/ankidroid/Anki-Android#ankidroid) and [Development Guide](https://github.com/ankidroid/Anki-Android/wiki/Development-Guide)
+1. Start contributing to AnkiDroid to get familiar with our contribution process 
+   1. Our recommended first issue is designed to help you quickly get your first pull request merged is: [\[Cleanup\]: Fix Android Studio Warnings](https://github.com/ankidroid/Anki-Android/issues/13282)
+   1. Your contributions help us get an idea of what it's like to work with you — e.g. how independent, resourceful, responsive, etc. you are. It will also help you get a better understanding of the codebase, so that you can write a good and detailed project proposal.
+1. Once you've merged your first pull request, you will be assigned the `AnkiDroid Contributor` role and be officially onboarded as participant! This step is a prerequisite to applying for GSoC.
+1. You can now select one or more [GSoC projects](https://docs.google.com/document/d/12Q6SUGDE1SoepbOXqJX2MmFS57it8SXEMpYPl5y9XJM) and [write your project proposal](#template)!
+1. We recommend that you continue submitting pull requests and integrating yourself with our mentors and development community while you're writing your project proposal
 
 <a name="timeline"/>
 
