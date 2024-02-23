@@ -79,7 +79,7 @@ If you're interested in applying to work with AnkiDroid for GSoC, please follow 
 * **May 27 - Aug 26**: GSoC contributors enjoy the summer by contributing code to their projects
 * **Sep 3 - Nov 4**: Extension period for GSoC coding (for projects with extended deadlines)
 
-* [Google - GSoC Timeline](https://developers.google.com/open-source/gsoc/timeline)
+[Google - GSoC Timeline](https://developers.google.com/open-source/gsoc/timeline)
 
 <a name="template"/>
 
