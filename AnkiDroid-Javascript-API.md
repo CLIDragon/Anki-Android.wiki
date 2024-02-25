@@ -9,7 +9,7 @@ This api allows deck developer to add functionality to cards that can call nativ
 Additional information:
 * [AbstractFlashcardViewer.java](https://github.com/ankidroid/Anki-Android/blob/main/AnkiDroid/src/main/java/com/ichi2/anki/AbstractFlashcardViewer.java#L3404)
 * [js-api.js](https://github.com/ankidroid/Anki-Android/blob/main/AnkiDroid/src/main/assets/scripts/js-api.js#L12)
-
+* [AnkiDroid JS API Test Deck](https://ankiweb.net/shared/info/1045118423)
 
 ## API Setup 
 
