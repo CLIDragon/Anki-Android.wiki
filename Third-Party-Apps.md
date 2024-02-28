@@ -1,4 +1,10 @@
 ### [AnkiDoodle](https://m.apkpure.com/jp/anki-doodle/com.mmjang.ankillusion)
+> [!WARNING]
+> AnkiDoodle no longer works if AnkiDroid is installed from Google Play. 
+
+> [!NOTE]
+> AnkiDroid 2.17 natively supports image occlusion
+
 Anki Doodle is an Android app to create Image Occlusion Cards on your smartphone. It allows to take an image or make cards from existing images quickly. 
 ### [Aedict3 Japanese Dictionary](https://play.google.com/store/apps/details?id=sk.baka.aedict3)
 Japanese dictionary with AnkiDroid export feature.
