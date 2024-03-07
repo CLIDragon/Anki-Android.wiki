@@ -418,11 +418,6 @@ To look at the HTML & JavaScript live you can use [Chrome WebView Remote debuggi
 * Using Chrome on the same PC, browse to: `chrome://inspect` and you should see the WebView on your phone/emulator [for Edge, open:`edge://inspect/#devices`]
 * Click `Inspect` for that WebView and you'll get a full Chrome remote debugging console. From this remote console, you can send JavaScript commands to AnkiDroid and edit HTML/CSS. 
 
-### Via html file
-To look at the HTML as a file, open the card you want to inspect in the reviewer, and at the same time browse to `/sdcard/AnkiDroid` - you should see `card.html`. The file will be overwritten fresh every time a question or answer is displayed in the reviewer.
-
-`card.html` can be copied to your PC for inspection. You should also consider copying the `collection.media` folder to help diagnose missing media errors
-
 ### Via Eruda Console for Mobile Browsers
 https://github.com/liriliri/eruda
 
