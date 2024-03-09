@@ -1,21 +1,34 @@
-The Play Store restricts AnkiDroid's access to your collection. If you want to access your existing collection, please uninstall AnkiDroid and install it from another app store.
 
-We recommend:
+The Play Store restricts AnkiDroid's access to your current collection (`/stroage/emulated/0/AnkiDroid`). If you have a current backup on AnkiWeb, it is recommended that you reinstall AnkiDroid and re-download your data.
 
-## F-Droid
+The remainder of this article details accessing your current collection#  without restoring from a backup
+
+> [!WARNING]
+> Please backup the `AnkiDroid` folder on your device before continuing
+> This backup contains all AnkiDroid data
+
+
+## 1. via F-Droid (recommended)
 
 https://f-droid.org/en/packages/com.ichi2.anki/ 
 
-* 2.16 is currently available
-* 2.16 allows for `MANAGE_EXTERNAL_STORAGE`, which is forbidden by the Play Store, it provides all 2.16 features while keeping your collection in a location which Android will not offer to delete if AnkiDroid is uninstalled.
+* F-Droid requests `MANAGE_EXTERNAL_STORAGE`, which is forbidden by the Play Store, keeping your collection in a location which Android will not offer to delete if AnkiDroid is uninstalled.
 
-## GitHub
+## 2. via GitHub
 
-* ⚠️ Automated updates are not supported for GitHub releases
+> [!CAUTION]
+> GitHub releases do not automatically update
 
-----
+Download `full-universal.apk` from: https://github.com/ankidroid/Anki-Android/releases/latest
 
-* Select the `apk` named `-universal.apk` for AnkiDroid 2.15
-* Select the `full-universal.apk` for AnkiDroid 2.16
 
-https://github.com/ankidroid/Anki-Android/releases/latest
+## Restoring permissions on Android 13+ (advanced)
+
+If your error message states `WRITE_EXTERNAL_STORAGE`, you can restore access to your collection using `adb`
+
+[Install adb and connect to your phone](https://www.xda-developers.com/install-adb-windows-macos-linux/), then enter:
+
+```
+adb shell pm grant com.ichi2.anki android.permission.WRITE_EXTERNAL_STORAGE
+adb shell pm grant com.ichi2.anki android.permission.READ_EXTERNAL_STORAGE
+```
