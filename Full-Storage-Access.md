@@ -1,7 +1,7 @@
 
 The Play Store restricts AnkiDroid's access to your current collection (`/stroage/emulated/0/AnkiDroid`). If you have a current backup on AnkiWeb, it is recommended that you reinstall AnkiDroid and re-download your data.
 
-The remainder of this article details accessing your current collection#  without restoring from a backup
+The remainder of this article details accessing your current collection without restoring from a backup
 
 > [!WARNING]
 > Please backup the `AnkiDroid` folder on your device before continuing
