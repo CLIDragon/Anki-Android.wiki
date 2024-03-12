@@ -1,6 +1,7 @@
+<h2>Table Of Contents</h2>
 <details>
 
-<summary><h2>Table Of Contents</h2></summary>
+<summary>expand</summary>
 
 * [What is Google Summer of Code?](#what_is_gsoc)  
 * [Contributors Guide](#contributors) 
@@ -14,9 +15,10 @@
 
 </details>
 
+<h2>External Links</h2>
 <details>
 
-<summary><h2>External Links</h2></summary>
+<summary>expand</summary>
 
 * [AnkiDroid - Ideas List](https://docs.google.com/document/d/12Q6SUGDE1SoepbOXqJX2MmFS57it8SXEMpYPl5y9XJM)
 * [AnkiDroid - Discord](https://discord.gg/qjzcRTx) [`#ankidroid-gsoc`]
