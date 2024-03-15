@@ -91,6 +91,12 @@ Your proposal should be shared as "anyone with the link can leave comments", Men
 
 Your proposal must be original (see section 2.4 of the [Contributor Participation Agreement](https://summerofcode.withgoogle.com/terms/contributor)). During the selection process, proposals that are found to have plagiarized others' work will automatically be disqualified. If you include any text in your proposal that is copied from the Internet or other sources, you should make it clear that you are doing so and provide a link or reference back to the source.
 
+As example of great proposal, here is the list of proposal accepted in our last GSoC:
+* [Onboarding](https://docs.google.com/document/d/1TceraSxkM7tXj1hwtAsprjQIL6ifu9BP5Nl4A0xn5RA/edit#heading=h.63n5vfnha6z1)
+* [CSV import and preferences improvement](https://docs.google.com/document/d/1X52RtZ1MIe0-uMMkNkuI-RgRHyzK1WRdDh5_dngoiYk/edit#heading=h.na1m50whof7a)
+* [Card browser improvement](https://docs.google.com/document/d/1E24gZYHS9YLpOrPvG1ipre_KXd1Xn-jMaBfvnVQMySk/edit#heading=h.nmqudwgpbv5n)
+
+
 <a name="selection_criteria"/>
 
 ## Selection Criteria
