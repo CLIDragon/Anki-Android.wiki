@@ -1,3 +1,5 @@
+_You're reading an outdated page. You are probably looking for the [2024 page](https://github.com/ankidroid/Anki-Android/wiki/Google-Summer-of-Code-2024)_
+
 ## Table Of Content 
 * [What is Google Summer of Code?](#what_is_gsoc)  
 * [Contributors Guide](#contributors) 
