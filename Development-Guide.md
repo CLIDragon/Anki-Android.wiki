@@ -185,6 +185,9 @@ git push origin HEAD -f
 ```
 
 ## Running automated tests
+Prerequisites
+Before running automated tests, it is essential to have the appropriate JDK installed. For the [latest version](https://github.com/ankidroid/Anki-Android-Backend/releases/). of Anki-Android-Backend (0.1.15), it has been confirmed that [JDK 21](https://www.oracle.com/java/technologies/downloads/#jdk21-linux). works seamlessly. 
+
 There are two kinds of test in AnkiDroid. Unit test and on-device integration test. The second one needs a connected device or an emulated device. You can run both test set simultaneously from the command line with
 ```bash
 ./gradlew jacocoTestReport
