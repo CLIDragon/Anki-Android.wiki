@@ -190,33 +190,14 @@ Prerequisites
 Before running automated tests, it is essential to have the appropriate JDK installed. For the [latest version](https://github.com/ankidroid/Anki-Android-Backend/releases/) of Anki-Android-Backend (0.1.15), it has been confirmed that [JDK 21](https://www.oracle.com/java/technologies/downloads/#jdk21-linux) works seamlessly. 
 
 
-There are two kinds of test in AnkiDroid. Unit test and on-device integration test. The second one needs a connected device or an emulated device. You can run both test set simultaneously from the command line with
+AnkiDroid has two types of test: **unit tests** and on-device **integration tests**. Integration tests require either a physical device or emulator. You can run all tests from the command line with
 ```bash
 ./gradlew jacocoTestReport
 ```
 
+This typically takes between 5 and 15 minutes. If it seems like a test has hung, execute `./gradlew clean build` and try again. The first run will be longer as test-only dependencies need to be downloaded
+
 Note that running `./gradlew jacocoTestReport` will run the unit tests, and then run a connected check on *every currently running emulator and connected device*. If you have a series of emulators that contain `NEW` in their name (that is, if you run `emulator -list-avds` you see `NEW` in the AVD name) then you may appreciate scripts that will start and stop all your NEW emulators at once - https://github.com/ankidroid/Anki-Android/blob/main/tools/quality-check/start_all_emulators.sh and https://github.com/ankidroid/Anki-Android/blob/main/tools/quality-check/stop_all_emulators.sh will do this for you.
-
-#### Note for Apple Silicon Users
-To run tests on Apple Silicon devices, you need to download and setup latest release of arm64 dylib file [Anki-Android-Backend](https://github.com/ankidroid/Anki-Android-Backend/releases/).
-You can either use the script tools/setup-anki-backend.sh or do manual setup:
-
-##### Script [_UPCOMING_]
-Run the following command from project root and follow the instructions.
-```bash
-sh tools/setup-anki-backend.sh
-```
-##### Manual Setup
-- Download the latest release of arm64 dylib file [Anki-Android-Backend](https://github.com/ankidroid/Anki-Android-Backend/releases/)
-- Place it on your system somewhere accessible [I made a .anki folder in $HOME and placed it there]
-- Add these two environment variables into .zshrc if you use zshell, .bashrc if bash etc.
-```bash
-export ANKIDROID_BACKEND_PATH={Path to dylib file}
-export ANKIDROID_BACKEND_VERSION={Latest release version}
-```
-Please log out and log back in again, then start Android Studio again for the changes to take effect. You might get a permission denied error when running tests for first time, click on the right top `?` icon ([ref](https://user-images.githubusercontent.com/69595691/172110983-fb345535-86b9-4ebd-a14e-3f29b3156bd4.jpg)) and follow the steps in order to run .dylib file.
-<br>
-If you get `java.io.FileNotFoundException`, try using full path. Eg: `'/Users/<username>/<path to dylib file>'`
 
 ### Unit tests
 There are unit tests defined in the `AnkiDroid/src/test` directory, with [an extendable test superclass available using the Robolectric framework](https://github.com/ankidroid/Anki-Android/blob/main/AnkiDroid/src/test/java/com/ichi2/anki/RobolectricTest.java) to make standard Android services available, including sqlite so you can operate on Anki Collections in your tests - each Collection created on the fly prior to each test method and deleted afterwards for isolation. You can run these tests by selecting them directly from AndroidStudio for individual tests or all tests from one file, or you can run them from the command line and generate a coverage report to verify the effect of your testing from the command line using:
