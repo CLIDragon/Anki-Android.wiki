@@ -18,7 +18,7 @@ The API must be initialized before use. You **must** provide a developer contact
 ```html
 <script>
    // A debug console is strongly recommended: https://github.com/ankidroid/Anki-Android/wiki/Development-Guide#html-javascript-inspection
-   var jsApiContract = { version: "0.0.2", developer: /* your email here */ };
+   var jsApiContract = { version: "0.0.3", developer: /* your email here */ };
    var api = new AnkiDroidJS(jsApiContract);
 </script>
 ```
@@ -37,7 +37,7 @@ On success, `response.value` is usable.
 ```html
 <script>
    // A debug console is strongly recommended: https://github.com/ankidroid/Anki-Android/wiki/Development-Guide#html-javascript-inspection
-   var jsApiContract = { version: "0.0.2", developer: /* your email here */ };
+   var jsApiContract = { version: "0.0.3", developer: /* your email here */ };
    var api = new AnkiDroidJS(jsApiContract);
    api.ankiGetCardDid().then(response => console.log(response)); // {success: true, value: '1707102058557'}
    // or use await in an IIFE (https://developer.mozilla.org/en-US/docs/Glossary/IIFE): 
