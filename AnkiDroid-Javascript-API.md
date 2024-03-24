@@ -2,7 +2,7 @@
 
 *This page is an advanced feature, designed for deck developers*
 
-The current api version is ```0.0.2```.
+The current api version is ```0.0.3```.
 
 This api allows deck developer to add functionality to cards that can call native functions defined in AnkiDroid. This can be used to design  new layouts for buttons, cards info, top bar card counts, mark, flag etc. 
 
@@ -415,7 +415,7 @@ Add functions to ```Front / Back side``` of card to get info.
 * #### Name 
 ```api.ankiGetNewCardCount()```
 * #### Type of return value
-```String```
+```int```
 * #### Info
 Return number of new card count
 * #### Usage
@@ -427,7 +427,7 @@ console.log(api.ankiGetNewCardCount());
 * #### Name 
 ```api.ankiGetLrnCardCount()```
 * #### Type of return value
-```String```
+```int```
 * #### Info
 Return number of learn card count
 * #### Usage
@@ -440,7 +440,7 @@ console.log(api.ankiGetLrnCardCount());
 * #### Name 
 ```api.ankiGetRevCardCount()```
 * #### Type of return value
-```String```
+```int```
 * #### Info
 Return number of review card count
 * #### Usage
