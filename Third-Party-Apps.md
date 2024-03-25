@@ -1,15 +1,9 @@
-### [AnkiDoodle](https://m.apkpure.com/jp/anki-doodle/com.mmjang.ankillusion)
-> [!WARNING]
-> AnkiDoodle no longer works if AnkiDroid is installed from Google Play. 
-
-> [!NOTE]
-> AnkiDroid 2.17 natively supports image occlusion
-
-Anki Doodle is an Android app to create Image Occlusion Cards on your smartphone. It allows to take an image or make cards from existing images quickly. 
 ### [Aedict3 Japanese Dictionary](https://play.google.com/store/apps/details?id=sk.baka.aedict3)
 Japanese dictionary with AnkiDroid export feature.
 ### [Akebi Japanese Dictionary](https://play.google.com/store/apps/details?id=com.craxic.akebifree)
 Akebi is a free Japanese dictionary app that works offline and without ads. It features independent handwriting recognition and a database with 320k+ example sentences, 200k+ words and 6k+ Kanji. Word lists, Kanji stroke order diagrams, Conjugations and more are available. Words and Kanji can be send to an AnkiDroid deck of your choice, fields and tags can be preset as well.
+### [AnkiDroid Companion](https://github.com/unalkalkan/AnkiDroid-Companion)
+AnkiDroid Companion is an extension app designed to enhance the functionality of the AnkiDroid flashcard app. Currently, it provides convenient access to AnkiDroid's Card Practicing feature via permanent notifications without the need to open the app itself. In future, we plan to add home screen and lock screen widgets to practice cards.
 ### [AnkiEditor](https://github.com/jkennethcarino/AnkiEditor)
 AnkiEditor is an advanced note editor plug-in for AnkiDroid, a spaced repetition flashcard program for Android. AnkiEditor allows you to create basic notes; use WYSIWYG editor that can format text, set text foreground and background color, insert table/link, etc.
 ### [AnkiReview](https://play.google.com/store/apps/details?id=com.luc.ankireview)
@@ -34,6 +28,8 @@ A mobile video player tailored for Japanese language learners. Allows text selec
 Japanese Kanji Study is an Android app focused on learning kanji. Crafted with love, you can study with flashcards, customizable quizzes and writing challenges. As of v4.2.2, the AnkiDroid integration allows you to export well-formatted cards for words and sentences to any of your decks. Exported word cards also include a link back to that entry within the app. 
 ### [Kata](https://play.google.com/store/apps/details?id=im.dacer.kata)
 Auto segregate Japanese text (kanji, katakana, hiragana), get the translation and show furigana above kanji. Can export to AnkiDroid.
+### [LanLe](https://play.google.com/store/apps/details?id=lanle.ru.lanle)
+Learn foreign languages by movies with subtitles. For all of the detected unknown words and phrases, LanLe will create cards for memorizing in AnkiDroid. The application available for Android, Windows and Linux [Read More](https://lanle.ru)
 
 ### [Listen tatoeba, send to ankidroid](https://play.google.com/store/apps/details?id=com.snailp4el.android.tatoeba)
 The program will help you to improve your listening skills.
@@ -47,17 +43,24 @@ App with a learner-friendly interface to (monolingual) Swedish, Danish and Frenc
 Pleco is the ultimate Chinese learning companion - an integrated Chinese English dictionary / document reader / flashcard system with fullscreen handwriting input and live camera-based character lookups. Flashcards can be added directly into AnkiDroid and the Note type and field mappings are customizable.
 ### [ReadDict](https://play.google.com/store/apps/details?id=com.a10adevelopment.readdict)
 Reader for foreign languages allowing you to create flashcards into AnkiDroid.
-### [Takoboto Japanese Dictionary](https://play.google.com/store/apps/details?id=jp.takoboto)
-Takoboto is an offline Japanese-English, English-Japanese dictionary and Japanese language learning tool. It includes translations of some words in French, German and Russian and displays example sentences, kanji information and conjugated forms for each word.
-
-### [LanLe](https://play.google.com/store/apps/details?id=lanle.ru.lanle)
-Learn foreign languages by movies with subtitles. For all of the detected unknown words and phrases, LanLe will create cards for memorizing in AnkiDroid. The application available for Android, Windows and Linux [Read More](https://lanle.ru)
-
-### [Wakari-chan](https://play.google.com/store/apps/details?id=org.furidamu.wakari_chan)
-A Japanese dictionary that shows translations as an overlay over the current screen. To translate a word, tap and hold it to select, then open Wakari-chan from the context menu. Results will include the word that was selected, as well as any prefixes of that word. Dictionary entries can be exported directly to Anki as cards for further study.
 
 ### [Smart Book](https://play.google.com/store/apps/details?id=com.kursx.smartbook)
 Smart Book allows you to read books in any foreign language. It provides the ability to translate any word in one click. Supports automatic synchronization of saved words with Anki.
 
-### [AnkiDroid Companion](https://github.com/unalkalkan/AnkiDroid-Companion)
-AnkiDroid Companion is an extension app designed to enhance the functionality of the AnkiDroid flashcard app. Currently, it provides convenient access to AnkiDroid's Card Practicing feature via permanent notifications without the need to open the app itself. In future, we plan to add home screen and lock screen widgets to practice cards.
+### [Takoboto Japanese Dictionary](https://play.google.com/store/apps/details?id=jp.takoboto)
+Takoboto is an offline Japanese-English, English-Japanese dictionary and Japanese language learning tool. It includes translations of some words in French, German and Russian and displays example sentences, kanji information and conjugated forms for each word.
+
+
+### [Wakari-chan](https://play.google.com/store/apps/details?id=org.furidamu.wakari_chan)
+A Japanese dictionary that shows translations as an overlay over the current screen. To translate a word, tap and hold it to select, then open Wakari-chan from the context menu. Results will include the word that was selected, as well as any prefixes of that word. Dictionary entries can be exported directly to Anki as cards for further study.
+
+## Unstable
+
+### [AnkiDoodle](https://m.apkpure.com/jp/anki-doodle/com.mmjang.ankillusion)
+> [!WARNING]
+> AnkiDoodle no longer works if AnkiDroid is installed from Google Play. 
+
+> [!NOTE]
+> AnkiDroid 2.17 natively supports image occlusion
+
+Anki Doodle is an Android app to create Image Occlusion Cards on your smartphone. It allows to take an image or make cards from existing images quickly. 
