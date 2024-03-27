@@ -551,7 +551,7 @@ console.log(api.ankiGetDeckName());
 * #### Info
 Returns the last modified time as a Unix timestamp in seconds. Example: ```1477384099```
 
-If a card was never modified, this does NOT give the time when it was added, but some other unknown value, which does not seem to be in relation to to the added time.
+If a card was never modified, this does NOT give the time when it was added, but some other unknown value, which does not seem to be in relation to to the added time. Maybe it is like the return value of the "cardDue" API method which returns "note id or random int" for new cards. 
 * #### Usage
 ```javascript
 console.log(api.ankiGetCardMod());
