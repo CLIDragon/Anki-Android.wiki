@@ -550,6 +550,8 @@ console.log(api.ankiGetDeckName());
 ```long```
 * #### Info
 Returns the last modified time as a Unix timestamp in seconds. Example: ```1477384099```
+
+If a card was never modified, this does NOT give the time when it was added, but some other unknown value, which does not seem to be in relation to to the added time.
 * #### Usage
 ```javascript
 console.log(api.ankiGetCardMod());
