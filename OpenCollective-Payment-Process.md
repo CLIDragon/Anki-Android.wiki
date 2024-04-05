@@ -32,7 +32,7 @@ This means that we now have money available to pay for either one-off bug fixes 
 ## Questions?
 
 - Come chat with us about it in Discord (link in the [README](https://github.com/ankidroid/Anki-Android/blob/main/README.md#join-us-on)).
-- Send me an email if it is an uncomfortable question. It is my job to answer *all* questions, and money questions do not make me uncomfortable, so please ask away - my contact info is on [my profile](https://github.com/mikehardy).
+- Send me, Mike, an email if it is an uncomfortable question. It is my job to answer *all* questions, and money questions do not make me uncomfortable, so please ask away - my contact info is on [my profile](https://github.com/mikehardy).
 
 
 ## What if this is not working, for the project or for you?
