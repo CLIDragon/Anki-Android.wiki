@@ -15,23 +15,20 @@ No, AnkiDroid is not restricted in any way, see the [[installation guide|Install
 
 All versions are available as APK files, see the [[installation guide|Installation]]. Don't forget to [let us know](http://ankidroid.org/help.html) what bothers you, and we will try to fix it.
 
-Our current release series is 2.15.x, but you may install a "parallel" version of the previous stable release 2.14.6 if you are experiencing a problem and we are working on a fix for you. We suggest parallel "A" side by side which you will find here: https://github.com/ankidroid/Anki-Android/releases/tag/v2.14.6
+Our current release series is 2.17.x, but you may install a "parallel" version of the previous stable release 2.16.5 if you are experiencing a problem and we are working on a fix for you. We suggest parallel "A" side by side which you will find here: https://github.com/ankidroid/Anki-Android/releases/tag/v2.16.5
 
 ### Is there a version for Android Wear?
 Yes, there is an open source 3rd party app called [AnkiWear for AnkiDroid](https://github.com/wlky/AnkiDroid-Wear) that offers support for Android Wear.
 
 # Using AnkiDroid
 ### Is there a manual?
-Yes, starting from v2.3, tap the "Help" item in the side drawer in AnkiDroid to open the manual on your device, or you can open it directly [here](http://ankidroid.org/manual.html)
+Yes, tap the "Help" item in the side drawer in AnkiDroid to open the manual on your device, or you can open it directly [here](http://ankidroid.org/manual.html)
 
 ### How can I swap the front and back of my flashcards?
 See the [AnkiDroid user manual](http://ankidroid.org/manual.html#reverseCards)
 
 ### How to study only reverse cards?
 To study only reverse cards, you can create a filtered deck. Tap the menu button in the upper right corner > Create filtered deck > choose a name > Seach > type `deck:your_deck_name card:2`.
-
-#### Как повторять только обратные карточки?
-Чтобы повторять только обратные карточки, можно создать фильтрованную колоду. Коснитесь кнопки меню (три точки) в верхнем правом углу > Создать фильтрованную колоду > придумайте название > Запрос > введите `deck:your_deck_name card:2`.
 
 ### How can I study my cards exactly when I want to?!
 By design, AnkiDroid uses a [spaced repetition algorithm](https://en.wikipedia.org/wiki/Spaced_repetition) to minimize the amount of wasted study time.
@@ -65,16 +62,12 @@ AnkiWeb requires both the time and the timezone to be set correctly in order to 
 
 If you have automatic time & timezone enabled and are still getting an error message like "the time of your device is different than that of the server by xxx sec", it probably means that the timezone definitions on your device are out of date. Updating your device to the latest available version of Android may fix this issue; if not there are two possible solutions:
 
-**Use 3rd party tool to automatically update timezone definitions (root required)**
-
-If you are willing to [root your device](https://duckduckgo.com/?q=why%20root%20your%20phone), you can use this [TimeZone Fixer tool](https://play.google.com/store/apps/details?id=com.force.timezonefixer) which should automatically fix the issue.
-
 **Manually set the time on your device**
 
 If you are unable to update the timezone definitions on your device, you'll have to manually set the time on your device. To do this, go to the main Android date & time settings, and disable automatic date & time as well as automatic timezone. Now manually change the time by the amount specified in the message (e.g. if the message says 3560 seconds, try changing the time by +/- 1hr) and then try syncing again with this new (but incorrect) time. Once syncing is working again with the incorrect time, you can find a timezone which gives you the correct time while still allowing you to sync.
 
 ### Do I need Anki Desktop too?
-AnkiDroid is designed primarily as a tool for reviewing cards created with Anki Desktop, rather than as a complete replacement for it. As such you will need [Anki Desktop](http://ankisrs.net/) to perform some tasks, especially if you want to perform operations on multiple cards at once, like change the deck, apply tags, etc
+AnkiDroid is designed primarily as a tool for reviewing cards created with Anki Desktop, rather than as a complete replacement for it. As such you will need [Anki Desktop](https://apps.ankiweb.net/) to perform some tasks, especially if you want to perform operations on multiple cards at once, like change the deck, apply tags, etc
 
 See the FAQ on [how to sync Anki Desktop with AnkiDroid](FAQ#how-do-i-make-changes-to-my-collection-with-anki-desktop) if you are unsure how to use Anki Desktop.
 
@@ -104,10 +97,6 @@ See the [AnkiDroid user manual](http://ankidroid.org/manual.html#AnkiDesktop)
 
 ### How can I remove unwanted tags from AnkiDroid?
 You can remove tags that are not currently in use by any card by running "check database" from the overflow menu in the AnkiDroid deck list. If you want to remove tags that are used by some cards, you'll need to remove the tags from those cards before running check database. See [this forum thread](https://groups.google.com/d/topic/anki-android/Kuu2UFnKZNQ/discussion) for more information on doing that.
-
-### I cannot change preferences / they get reset after some time
-
-This is an Android problem and AnkiDroid needs to be reset. Go to system preferences --> applications --> manager applications --> AnkiDroid and choose "delete data".
 
 ### How to use different Anki profiles
 On Anki desktop, if several people want to use the same computer (or if one person wants to separate their collection into several groups), they can use different profiles. AnkiDroid doesn't currently officially support using Anki profiles (though it's a [commonly requested feature](https://github.com/ankidroid/Anki-Android/issues/2545)), however you can achieve a similar effect by installing several parallel versions of AnkiDroid besides the normal AnkiDroid and setting a unique collection path in each one. 
@@ -173,46 +162,19 @@ If someone would like to continue that work:
 and [here is the plugin for the Zeemote controller](https://www.google.com/url?q=https%3A%2F%2Fgithub.com%2Finiju%2FAnkiDroid-Zeemote&sa=D&sntz=1&usg=AFQjCNF8ASmfUyI_oM-1mMq1lhBYbqGfRQ)
 
 ### Can I use a hardware controller?
-Basic keyboard shortcuts that exist on Anki Desktop should already work with a bluetooth keyboard. It should be possible to use other controllers by using a third party app to remap the controller buttons to keyboard events. See [here](https://github.com/ankidroid/Anki-Android/issues/3600) and [here](https://github.com/ankidroid/Anki-Android/issues/3021#issuecomment-160243369) for more information.
-
-### How do I remove my DeckPicker background?
-
-Delete `deckPickerBackground.png` in the AnkiDroid folder
-
-### Error: copyFileToCache() failed (possibly out of storage space)
-
-Older versions of AnkiDroid do not correctly handle long Unicode file names. Try renaming the file to English and trying again. [#6137](https://github.com/ankidroid/Anki-Android/issues/6137)
+Keyboard shortcuts which exist on Anki Desktop work with a bluetooth keyboard. Gamepad buttons can be mapped in the settings
 
 # Media
 
 ### How can I use media files on AnkiDroid?
-The recommended way is to use Anki Desktop, which has a comprehensive media editor function. Please see the [above FAQ](FAQ#how-do-i-make-changes-to-my-collection-with-anki-desktop) on how to edit your collection on Anki Desktop.
+Edit a card and tap the media button on the right of a field. Some of the main features of this new media editor are shown in [this (somewhat outdated) YouTube video](http://youtu.be/bVh2xEYKvRI).
 
-Starting from AnkiDroid v2.2, it is also possible to add pictures and sounds to your deck directly from AnkiDroid, by editing a card and tapping the media button on the right of a field. Although the video is a bit outdated, some of the main features of this new media editor are shown in [this youtube video](http://youtu.be/bVh2xEYKvRI).
+Note that when you attach media to a card on Anki Desktop, the program puts the media files into the collection.media folder (see [Anki Desktop manual for more info](https://docs.ankiweb.net/media.html#media)). It is therefore necessary to ensure the option "Synchronize audio and images too" is enabled in both Anki and AnkiDroid if using AnkiWeb.
 
-Note that when you attach media to a card on Anki Desktop, the program puts the media files into the collection.media folder (see [Anki Desktop manual for more info](https://docs.ankiweb.net/media.html#media)). It is therefore necessary to ensure the option "Synchronize audio and images too" is enabled in both Anki and AnkiDroid if using Anki Web.
 
-### How can I add pictures from Google Images?
-Since November 2015, Google have disabled their [free image search API](https://developers.google.com/web-search/?csw=1) that we were using. **There is no free replacement API** from Google that we could use, and the paid "custom search" API which they offer is not feasible for us to use in AnkiDroid. Unfortunately there's nothing that we can do about this.
+#### Image Occlusion
 
-Until we find a better solution, you'll have to manually add the images as following:
-
-0. Open images.google.com in your browser
-0. Search for the image that you want to add and open it
-0. Long tap on the image and choose save
-0. From AnkiDroid add a new image from the gallery and select the image that you just downloaded
-
-Note: you may need to configure your gallery app to show images that you downloaded in addition to your photos.
-
-### Image occlusion cards can't work on AnkiDroid
-
-Please check the following section corresponding to the way you created the image occlusion cards.
-
-#### Built-in image occlusion feature of Anki
-
-Anki Desktop has had built-in support for creating image occlusions since the version [23.10](https://github.com/ankitects/anki/releases/tag/23.10). 
-
-For now, you can review, create, and edit the cards with "Image Occlusion" note type on AnkiDroid version 2.17 series.
+AnkiDroid 2.17 has built-in support for creating image occlusions
 
 #### Anki Doodle
 
@@ -327,20 +289,10 @@ to
 
 ### Why don't I get notifications?
 
-In the 2.8 version of AnkiDroid the reminder notifications are connected to the widget. In order to receive notifications you have to place the widget in your launcher home screen somewhere. After installing the widget, if you configure reminders in the preferences, you should start receiving notifications.
-
-In the 2.9 version notifications should work with or without the widget. Additionally, there is an option to enable "per deck group" notifications. Unlike the general notifications which will be triggered upon a user-set minimum number of due card, the per-deck notifications are a one-time alarm type notification set at a specific time of day. To enable these notifications:
-
-1. Open the deck list
-2. Long-press on the deck you want notifications for
-3. Go to Options->Reminders and you can enable/disable this feature as well as set the time for the reminder
-
-Some users have noted [issues](https://github.com/ankidroid/Anki-Android/issues/5535) with notifications on version 2.9. As of version 2.10.2, these issues appear to be resolved. If having issues, be sure to update to the most recent version. 
+As-of AnkiDroid 2.17, notifications are non-functional. It's on the backlog
 
 ### How can I use custom fonts?
-See the [AnkiDroid manual](http://ankidroid.org/manual.html#customFonts) for the new method of adding fonts.
-
-The [[old method of using custom fonts|AnkiDroid-1.x-custom-fonts]] from AnkiDroid 1.x is no longer officially suppported because it is not robust, however it does generally still work, and users who wish to use it may continue to do so.
+See the [manual](http://ankidroid.org/manual.html#customFonts) for the new method of adding fonts.
 
 ### I followed the instructions in the manual but I still can't get my custom font to work
 Here are some tips for debugging your custom font issue.
@@ -383,28 +335,6 @@ Android allows multiple TTS engines on your phone. For example: Samsung phones d
 
 To select a different engine: go to the `Text-to-speech output` settings within System Preferences. Then tap the left side of the 'Preferred Engine' preference. This will allow you to switch to another TTS Engine installed on your phone
 
-### To use TTS on AnkiDesktop and AnkiDroid
-For field ```Front```
-
-```html
-{{Front}}
-
-<div id="anki_tts">{{tts en_US voices=Apple_Samantha,Microsoft_Zira speed=1.0:Front}}</div>
-
-<div id="ankidroid_tts" style="display:none;">
-    <tts id="tts_tag" service="android" voice="en_US">{{Front}}</tts>
-</div>
-
-<script>
- if (document.documentElement.classList.contains("android")) {
-       document.getElementById("anki_tts").innerHTML = "";
- } else {
-       document.getElementById("ankidroid_tts").innerHTML = "";
- }
-</script>
-```
-
-
 ### Sync is not working
 
 There are few reasons this can happen.
@@ -418,17 +348,11 @@ There are few reasons this can happen.
 
 ### How do I create sub-decks or folders?
 
-**AnkiDroid 2.11**: You can long-press a deck and choose 'Create subdeck' from the context menu
+Long-press a deck and choose 'Create subdeck' from the context menu
 
-**Before Anki 2.11**
+Video: https://www.youtube.com/shorts/LtNbQ8185e4
 
-AnkiDroid supports sub-decks / folders very well except creating them is a little bit of a trick.
-
-What you do is use a special naming style for the child deck name, like this 'Parent::Child'.
-
-As a specific example, if you have what folders to learn 'English', you would create a deck named 'English', then you could have 'English::Verbs', 'English::Nouns', and so on. And you would see 'Verbs' and 'Nouns' as child decks of the English parent deck.
-
-_search terms: subdeck, sub deck_
+_search terms: sub deck_
 
 # I want Add-Ons in AnkiDroid
 
@@ -462,7 +386,6 @@ In Anki, your email is listed under `Preferences - Syncing`.
 ## Otherwise
 
 Search all your email accounts for an email from `ankiweb.net`. The query typically looks like `from:ankiweb.net`, but depends on your email provider. If you find an email, then you signed up to AnkiWeb using that email address.
-
 
 # Other questions
 
