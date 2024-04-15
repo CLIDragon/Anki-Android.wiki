@@ -457,7 +457,7 @@ search terms: _nightmode night-mode, invert, colour_
 
 ## If you're logged in on Anki Desktop
 
-In Anki, your email is listed under `Tools - Preferences - Network`.
+In Anki, your email is listed under `Preferences - Syncing`.
 
 ## Otherwise
 
