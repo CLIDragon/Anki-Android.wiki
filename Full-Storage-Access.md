@@ -22,7 +22,7 @@ Download the `Parallel.A` apk from: https://github.com/ankidroid/Anki-Android/re
 Alternate app stores allow you to continue using the `/AnkiDroid` folder
 
 > [!WARNING]
-> You need to uninstall & wipe app data to install AnkiDroid from an alternate app store (besides Parallel releases),
+> You need to uninstall & wipe app data to install AnkiDroid from an alternate app store
 > otherwise you will likely encounter package install errors 
 > * See https://github.com/ankidroid/Anki-Android/issues/14216
 
