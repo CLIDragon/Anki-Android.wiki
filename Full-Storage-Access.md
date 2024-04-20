@@ -7,14 +7,32 @@ The remainder of this article details accessing your current collection without 
 > Please backup the `AnkiDroid` folder on your device before continuing
 > This backup contains all AnkiDroid data
 
+# 1. Parallel Releases
 
-## 1. via F-Droid (recommended)
+If you have not synced your collection, parallel releases allow you to sync your AnkiDroid collection to AnkiWeb.
+
+Once a collection is fully synced, you may reinstall from the Play Store and download from AnkiWeb, or select an alternate app store version below
+
+## Sync via a parallel release with full storage access
+
+Download the `Parallel.A` apk from: https://github.com/ankidroid/Anki-Android/releases/latest
+
+# 2. Alternate app stores (`MANAGE_EXTERNAL_STORAGE`)
+
+Alternate app stores allow you to continue using the `/AnkiDroid` folder
+
+> [!WARNING]
+> You need to uninstall & wipe app data to install AnkiDroid from an alternate app store (besides Parallel releases),
+> otherwise you will likely encounter package install errors 
+> * See https://github.com/ankidroid/Anki-Android/issues/14216
+
+## 2.i via F-Droid (recommended)
 
 https://f-droid.org/en/packages/com.ichi2.anki/ 
 
 * F-Droid requests `MANAGE_EXTERNAL_STORAGE`, which is forbidden by the Play Store, keeping your collection in a location which Android will not offer to delete if AnkiDroid is uninstalled.
 
-## 2. via GitHub
+## 2.ii via GitHub
 
 > [!CAUTION]
 > GitHub releases do not automatically update
