@@ -397,7 +397,8 @@ Then:
 ### Via Chrome Development Tools
 To look at the HTML & JavaScript live you can use [Chrome WebView Remote debugging](https://developers.google.com/web/tools/chrome-devtools/remote-debugging/webviews). This also works on the [chromium-based Edge](https://docs.microsoft.com/en-us/microsoft-edge/devtools-guide-chromium/remote-debugging/webviews#open-an-android-webview-in-devtools). 
 
-* Ensure that AnkiDroid's setting: **Advanced - HTML/Javascript Debugging** is enabled.
+* Turn on AnkiDroid's [Developer options](https://github.com/ankidroid/Anki-Android/wiki/Development-Guide#developer-options)
+* Ensure that AnkiDroid's setting: **Developer options - HTML/Javascript Debugging** is enabled.
 * [Enable USB Debugging](https://developer.android.com/studio/debug/dev-options) via the Android System Menu
 * Connect your PC and phone via USB cable and approve the connection to your computer
 * Open AnkiDroid and review the card you want to inspect
