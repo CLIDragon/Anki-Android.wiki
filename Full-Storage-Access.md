@@ -11,7 +11,7 @@ The remainder of this article details accessing your current collection without 
 
 If you have not synced your collection, parallel releases allow you to sync your AnkiDroid collection to AnkiWeb, or perform a full backup. Parallel releases can be installed alongside 'regular' installs of AnkiDroid, and have appropriate permissions to read the `AnkiDroid` folder
 
-Once a collection is fully synced, you may reinstall from the Play Store and download from AnkiWeb, or select an alternate app store version below
+Once a collection is fully synced and you are sure all media has uploaded, you may reinstall from the Play Store and download from AnkiWeb, or select an alternate app store version below
 
 ## Sync via a parallel release with full storage access
 
