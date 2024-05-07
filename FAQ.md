@@ -210,7 +210,7 @@ While not officially supported, another possible solution may be to organize you
 
 If you have a large number of media files where syncing through AnkiWeb takes too long, it is possible to manually sync the media collection files in AnkiDroid with the following process:
 
-1. Temporarily disable syncing media in AnkiDroid via `Settings` -> `AnkiDroid - General settings` -> `Fetch media on sync`. This is to allow you to open AnkiDroid for later steps without getting stuck downloading the media if you uploaded it to AnkiWeb already
+1. Temporarily disable syncing media in AnkiDroid via `Settings` -> `Sync` -> `Fetch media on sync`. This is to allow you to open AnkiDroid for later steps without getting stuck downloading the media if you uploaded it to AnkiWeb already
 1. Locate your media collection on your phone in `AnkiDroid/collection.media`
 1. Transfer the desired media from your other Anki client into the `AnkiDroid/collection.media` folder. You can do this over USB or over SFTP with various software like FileZilla and an Android SFTP application of your choosing
 1. After you have transferred all of your files, open up AnkiDroid and in the `...` menu, press `Check media`. This will update AnkiDroid's database with the media you added into `AnkiDroid/collection.media` as manually transferring the files there does not automatically update the database
@@ -230,7 +230,7 @@ Please check if the media works correctly on AnkiWeb.
 * If the media does not work on AnkiWeb, then there was a problem with uploading the media. If the upload was from Anki Desktop, please read the Anki Desktop manual, or ask on the [Anki Desktop support site](https://faqs.ankiweb.net/) for help resolving this problem.
 * If the media works on AnkiWeb, then
    * Use a file manager (see below) to ensure that the file exists in `AnkiDroid/collection.media`
-       * Ensure that `Settings - AnkiDroid - Fetch media on sync` is selected and the media sync fully completed (this will take some time on the first sync)
+       * Ensure that `Settings - Sync - Fetch media on sync` is selected and the media sync fully completed (this will take some time on the first sync)
        * Media sync errors are typically temporary problems with your internet connection, browse to `AnkiDroid/collection.media` and then perform a sync. If more files are added to this folder, then please sync until the sync completes successfully.
        * As a last resort, copy the media files from Anki Desktop's `collection.media` folder.
    * If the file exists in `collection.media` and is still not displaying:
