@@ -5,7 +5,7 @@ The remainder of this article details accessing your current collection without 
 
 > [!WARNING]
 > Please backup the `AnkiDroid` folder on your device before continuing
-> This backup contains all AnkiDroid data
+> * This backup contains all AnkiDroid data
 
 # 1. Parallel Releases
 
