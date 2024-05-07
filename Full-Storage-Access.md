@@ -40,7 +40,7 @@ https://f-droid.org/en/packages/com.ichi2.anki/
 Download `full-universal.apk` from: https://github.com/ankidroid/Anki-Android/releases/latest
 
 
-## Restoring permissions on Android 13+ (advanced)
+# 3. Restoring permissions on Android 13+ (advanced)
 
 If your error message states `WRITE_EXTERNAL_STORAGE`, you can uninstall the app from the Google Play Store and reinstall it (but that might destroy your local data) or you can restore access to your collection using `adb`.
 
