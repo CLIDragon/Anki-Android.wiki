@@ -50,9 +50,14 @@ _Allows the app to create network sockets._
 **android.permission.INTERNET**
 
 AnkiDroid uses the internet to connect to AnkiWeb and synchronize.  
+
 Decks may reference images and media via the internet.  
+
 AnkiDroid's opt-in analytics use the internet.  
+
 AnkiDroid's opt-in crash reporting uses the internet.  
+
+Some of the screens, like Statistics and Deck options, are loaded by accessing a local server using the `127.0.0.1` address
 
 ## SYSTEM TOOLS
 
