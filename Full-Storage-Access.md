@@ -40,7 +40,7 @@ https://f-droid.org/en/packages/com.ichi2.anki/
 Download `full-universal.apk` from: https://github.com/ankidroid/Anki-Android/releases/latest
 
 
-### 2.iii via Obtainium
+## 2.iii via Obtainium
 
 https://github.com/ImranR98/Obtainium
 
