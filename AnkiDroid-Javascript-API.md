@@ -725,6 +725,43 @@ console.log(api.ankiGetNextTime2());
 console.log(api.ankiGetNextTime3());
 console.log(api.ankiGetNextTime4());
 ```
+* #### Bug
+This has a bug in v2.18. I use this to correct:
+```typescript
+  public static async nextTimeStringForButton(i: number):Promise<string> {
+    if (Anki.mock)
+      return "1mocked"
+
+    const returnValueFromApi = await Anki.nextTimeStringForButtonRaw(i)
+
+    let corrected: JsApiString
+
+    const retType = typeof returnValueFromApi
+
+    if (retType==="string") {
+      corrected = JSON.parse(returnValueFromApi)
+    } else if (retType==="object")
+      corrected = returnValueFromApi.value
+    else
+      throw new Error("nextTimeStringForButton: unexpected return type")
+
+    if (!corrected.success)
+      printDebug("JS API returned success===false")
+
+    return corrected.value
+  }
+
+  private static wrap = (value: unknown) => {
+    return {value: value}
+  }
+
+  private static nextTimeStringForButtonRaw = async (i: number) => {
+    if (Anki.mock)
+      return this.wrap("2mock")
+
+    return await (await Anki.getApi())["ankiGetNextTime" + i]();
+  }
+```
 
 ## Open card browser and search with query
 * #### Name
