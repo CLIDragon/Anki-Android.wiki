@@ -1,3 +1,23 @@
+> [!IMPORTANT]  
+> Google Summer of Code 2024 Applications are now closed
+
+## Honorable Mentions
+
+Every year, we receive a large number of extremely high quality Google Summer of Code applications. Due to organizational and operational constraints, we are unable to select all candidates. AnkiDroid's mentors felt the following applications were of exceptional quality in their written proposals, and/or the code submissions made to AnkiDroid during the application period.
+
+Congratulations to all those selected! Thank you for your contributions, discussions and enthusiasm. AnkiDroid is better due to your contributions, and you're ALWAYS welcome to continue contributing to open source, whether it be with AnkiDroid, or with another project close to your heart. Best of luck - wherever your journey takes you in the future.
+
+* [aayush-tripathi](https://github.com/aayush-tripathi)
+* [Aditya13s](https://github.com/Aditya13s)
+* [DevP-ai](https://github.com/DevP-ai)
+* [haz3-jolt](https://github.com/haz3-jolt)
+* [isbvah](https://github.com/isbvah)
+* [josephshokry](https://github.com/josephshokry)
+* [neeldoshii](https://github.com/neeldoshii)
+* [oyeraghib](https://github.com/oyeraghib)
+* [ro4i7](https://github.com/ro4i7)
+* [wyy511511](https://github.com/wyy511511)
+
 <h2>Table Of Contents</h2>
 <details>
 
