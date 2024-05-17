@@ -2,7 +2,7 @@
 
 *This page is an advanced feature, designed for deck developers*
 
-The current api development version is ```0.0.3```. The in AnkiDroid 2.17 released version is ```0.0.2``` (2024-04-24).
+The v2.18 api version is ```0.0.3```. 2.17 was ```0.0.2```.
 
 This api allows deck developer to add functionality to cards that can call native functions defined in AnkiDroid. This can be used to design  new layouts for buttons, cards info, top bar card counts, mark, flag etc. 
 
