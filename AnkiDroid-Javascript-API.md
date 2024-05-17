@@ -1136,6 +1136,7 @@ For my own project I wrote for the AnkiDroid JS API:
 - TypeScript type definitions: https://github.com/silidev/HelgeUtils/blob/main/Anki.d.ts
 - A wrapper for the API which does many things, including fixing bugs and checking types: https://github.com/silidev/HelgeUtils/blob/main/AnkiUtils.ts or compiled: https://github.com/silidev/HelgeUtils/blob/main/dist/AnkiUtils.js
 I offer no support whatsoever for this. Use at your own risk. I license it under the same license as AnkiDroid.
+If you are interested in this, please write about it here: https://forums.ankiweb.net/t/js-api-discussion/44907 . Because as long as nobody is using this anyway, I will be pretty careless with breaking changes and probably forget to push my updates to GitHub.  
 
 ## Sample Decks 
 The implementation of above functionality can be found in this github repo.
