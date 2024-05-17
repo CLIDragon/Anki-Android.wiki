@@ -2,11 +2,10 @@
 
 *This page is an advanced feature, designed for deck developers*
 
-The v2.18 api version is ```0.0.3```. 2.17 was ```0.0.2```.
-
 This api allows deck developer to add functionality to cards that can call native functions defined in AnkiDroid. This can be used to design  new layouts for buttons, cards info, top bar card counts, mark, flag etc. 
 
 Additional information:
+* Forum thread about this JS API: https://forums.ankiweb.net/t/js-api-discussion/44907/2
 * [AbstractFlashcardViewer.java](https://github.com/ankidroid/Anki-Android/blob/main/AnkiDroid/src/main/java/com/ichi2/anki/AbstractFlashcardViewer.java#L3404)
 * [js-api.js](https://github.com/ankidroid/Anki-Android/blob/main/AnkiDroid/src/main/assets/scripts/js-api.js#L12)
 * [AnkiDroid JS API Test Deck](https://ankiweb.net/shared/info/1045118423)
@@ -14,6 +13,8 @@ Additional information:
 ## API Setup 
 
 The API must be initialized before use. You **must** provide a developer contact before using the API. Your contact details are shown to users if breaking changes are made to the API.
+
+The v2.18 api version is ```0.0.3```. 2.17 was ```0.0.2```.
 
 ```html
 <script>
