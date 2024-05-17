@@ -1130,99 +1130,11 @@ Add this to Card CSS
 }
 ```
 
-## TypeScript Types
-2024-05, v2.18
-```
-declare global {
-  type JsApiString = {"success": boolean, value: string}
-  type JsApiNumber = {"success": boolean, value: number}
-  type JsApiBoolean = {"success": boolean, value: boolean}
-
-  interface AnkiDroidJsInterface {
-    ankiAddTagToCard: () => Promise<void>,
-    ankiGetCardDue: () => Promise<JsApiNumber>,
-    ankiGetCardInterval: () => Promise<JsApiNumber>,
-    ankiGetCardMod: () => Promise<JsApiNumber>,
-    ankiGetCardODue: () => Promise<JsApiNumber>,
-    ankiGetCardType: () => Promise<JsApiNumber>,
-    ankiGetETA: () => Promise<unknown>,
-    ankiGetNextTime1: () => Promise<JsApiString>,
-    ankiGetNextTime2: () => Promise<JsApiString>,
-    ankiGetNextTime3: () => Promise<JsApiString>,
-    ankiGetNextTime4: () => Promise<JsApiString>,
-    ankiIsDisplayingAnswer: () => Promise<JsApiBoolean>,
-    ankiSearchCard: (query: string) => Promise<any>,
-    ankiSetCardDue: (days: number) => Promise<void>,
-    init: (str?: string) => Promise<any>,
-    mocked: boolean,
-    ankiGetCardFactor: () => Promise<JsApiNumber>,
-    ankiTtsSpeak: (text: string, queueMode: number) => Promise<void>,
-    ankiTtsStop: () => Promise<void>,
-    ankiTtsIsSpeaking: () => Promise<JsApiBoolean>,
-    ankiTtsSetLanguage: (lang: string) => Promise<void>,
-    ankiTtsSetSpeechRate: (speed: number) => Promise<void>,
-  }
-
-  class AnkiDroidJS implements AnkiDroidJsInterface {
-
-    constructor(options: { version: string; developer: string })
-
-    ankiAddTagToCard(): Promise<void>;
-
-    ankiGetCardDue(): Promise<JsApiNumber>;
-
-    ankiGetCardFactor(): Promise<JsApiNumber>;
-
-    ankiGetCardInterval(): Promise<JsApiNumber>;
-
-    ankiGetCardMod(): Promise<JsApiNumber>;
-
-    ankiGetCardODue(): Promise<JsApiNumber>;
-
-    ankiGetCardType(): Promise<JsApiNumber>;
-
-    ankiGetETA(): Promise<JsApiNumber>;
-
-    ankiGetNextTime1(): Promise<JsApiString>;
-
-    ankiGetNextTime2(): Promise<JsApiString>;
-
-    ankiGetNextTime3(): Promise<JsApiString>;
-
-    ankiGetNextTime4(): Promise<JsApiString>;
-
-    ankiIsDisplayingAnswer(): Promise<JsApiBoolean>;
-
-    ankiSearchCard(query: string): Promise<JsApiString>;
-
-    ankiSetCardDue(days: number): Promise<void>;
-
-    ankiTtsIsSpeaking(): Promise<JsApiBoolean>;
-
-    ankiTtsSetLanguage(lang: string): Promise<void>;
-
-    ankiTtsSetSpeechRate(speed: number): Promise<void>;
-
-    ankiTtsSpeak(text: string, queueMode: number): Promise<void>;
-
-    ankiTtsStop(): Promise<void>;
-
-    ankiBuryCard(): Promise<void>;
-
-    init(str: string | undefined): Promise<string>;
-
-    mocked: boolean;
-  }
-
-  // eslint-disable-next-line no-shadow
-  interface Window {
-    buttonAnswerEase1: () => Promise<void>
-    buttonAnswerEase2: () => Promise<void>
-    buttonAnswerEase3: () => Promise<void>
-    buttonAnswerEase4: () => Promise<void>
-    koh455: Koh455
-  }  
-```
+## Wrapper and TypeScript types
+For my own project I wrote for the AnkiDroid JS API:
+- TypeScript type definitions: https://github.com/silidev/HelgeUtils/blob/main/Anki.d.ts
+- A wrapper for the API which does many things, including fixing bugs and checking types: https://github.com/silidev/HelgeUtils/blob/main/AnkiUtils.ts or compiled: https://github.com/silidev/HelgeUtils/blob/main/dist/AnkiUtils.js
+I offer no support whatsoever for this. Use at your own risk. I license it under the same license as AnkiDroid.
 
 ## Sample Decks 
 The implementation of above functionality can be found in this github repo.
