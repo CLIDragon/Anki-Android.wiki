@@ -9,7 +9,7 @@ Additional information:
 * [AbstractFlashcardViewer.java](https://github.com/ankidroid/Anki-Android/blob/main/AnkiDroid/src/main/java/com/ichi2/anki/AbstractFlashcardViewer.java#L3404)
 * [js-api.js](https://github.com/ankidroid/Anki-Android/blob/main/AnkiDroid/src/main/assets/scripts/js-api.js#L12)
 * [AnkiDroid JS API Test Deck](https://ankiweb.net/shared/info/1045118423)
-* Outdated Anki (NOT AnkiDroid!) Addon that makes the AnkiDroid JS API work in Anki Desktop. If I find time, I will fork it and update it to work again. Would be highly useful. https://ankiweb.net/shared/info/1490471827
+* Anki (NOT AnkiDroid!) Addon that delivers many of the same functions in Anki Desktop. https://github.com/jhhr/AnkiJS-API
 
 ## API Setup 
 
