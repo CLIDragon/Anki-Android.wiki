@@ -4,8 +4,9 @@ The Play Store restricts AnkiDroid's access to your current collection (`/storag
 The remainder of this article details accessing your current collection without restoring from a backup
 
 > [!WARNING]
-> Please backup the `AnkiDroid` folder on your device before continuing
-> * This backup contains all AnkiDroid data
+> Please backup the `AnkiDroid` folder on your device before continuing. 
+> The file manager app on your device should show this folder under "External storage". Backup by making a copy of this folder.
+> * This folder contains all AnkiDroid data
 
 # 1. Parallel Releases
 
