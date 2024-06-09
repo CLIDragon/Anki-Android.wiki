@@ -65,7 +65,7 @@ CREATE TABLE cards (
       -- 4=preview
     due             integer not null,
      -- Due is used differently for different card types: 
-     --   new: note id or random int
+     --   new: the order in which cards are to be studied; starts from 1.
      --   due: integer day, relative to the collection's creation time
      --   learning: integer timestamp in second
     ivl             integer not null,
