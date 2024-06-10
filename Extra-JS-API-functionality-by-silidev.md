@@ -1,4 +1,4 @@
-For my own project I wrote for the AnkiDroid JS API:
+For my own project I wrote for the [AnkiDroid JS API](https://github.com/ankidroid/Anki-Android/wiki/Extra-JS-API-functionality-by-silidev):
 - TypeScript type definitions: https://github.com/silidev/HelgeUtils/blob/main/Anki.d.ts
 - A wrapper for the API which does many things, including fixing bugs and checking types: https://github.com/silidev/HelgeUtils/blob/main/AnkiUtils.ts or compiled: https://github.com/silidev/HelgeUtils/blob/main/dist/AnkiUtils.js
 - I offer only very limited support for this, when I find time. Use at your own risk. I license it under the same license as AnkiDroid.
