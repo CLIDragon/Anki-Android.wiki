@@ -10,6 +10,7 @@ Additional information:
 * [js-api.js](https://github.com/ankidroid/Anki-Android/blob/main/AnkiDroid/src/main/assets/scripts/js-api.js#L12)
 * [AnkiDroid JS API Test Deck](https://ankiweb.net/shared/info/1045118423)
 * Anki (NOT AnkiDroid!) Addon that delivers many of the same functions in Anki Desktop. https://github.com/jhhr/AnkiJS-API . Or, with one less function (search in browser) in the Addon Store: https://ankiweb.net/shared/info/1490471827
+* [Extra-JS-API-functionality-by-silidev](https://github.com/ankidroid/Anki-Android/wiki/Extra-JS-API-functionality-by-silidev)
 
 ## API Setup 
 
