@@ -1132,7 +1132,7 @@ Add this to Card CSS
 }
 ```
 
-## Wrapper and TypeScript types
+## More features by silidev
 For my own project I wrote for the AnkiDroid JS API:
 - TypeScript type definitions: https://github.com/silidev/HelgeUtils/blob/main/Anki.d.ts
 - A wrapper for the API which does many things, including fixing bugs and checking types: https://github.com/silidev/HelgeUtils/blob/main/AnkiUtils.ts or compiled: https://github.com/silidev/HelgeUtils/blob/main/dist/AnkiUtils.js
