@@ -67,7 +67,7 @@ CREATE TABLE cards (
      -- Due is used differently for different card types: 
      --   new: the order in which cards are to be studied; starts from 1.
      --   learning/relearning: epoch timestamp in seconds
-     --   due: days since the collection's creation time
+     --   review: days since the collection's creation time
     ivl             integer not null,
       -- interval (used in SRS algorithm). Negative = seconds, positive = days
     factor          integer not null,
