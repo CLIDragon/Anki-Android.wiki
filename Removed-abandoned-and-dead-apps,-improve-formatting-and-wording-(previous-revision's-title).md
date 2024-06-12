@@ -4,7 +4,7 @@ Offline English Japanese dictionary that uses Jim Breen's JMDict (upgraded EDict
 
 ### [Akebi Japanese Dictionary](https://play.google.com/store/apps/details?id=com.craxic.akebifree)
 
-Free Japanese dictionary app that works offline and ad-free. It features independent handwriting recognition and a database with 320k+ example sentences, 200k+ words and 6k+ Kanji. Word lists, Kanji stroke order diagrams, Conjugations and more are available. Words and Kanji can be sent to an AnkiDroid deck of your choice, fields and tags can be preset as well.
+Free Japanese dictionary app that works offline and ad-free. It features independent handwriting recognition and a database with 320k+ example sentences, 200k+ words and 6k+ Kanji. Word lists, Kanji stroke order diagrams, Conjugations and more are available. Words and Kanji can be sent to an AnkiDroid deck of your choice, fields and tags can also be preset.
 
 ### [AnkiDroid Companion](https://github.com/unalkalkan/AnkiDroid-Companion)
 
