@@ -11,3 +11,6 @@ I also have a wrapper around the TTS API. Most of it is in AnkiUtils.ts (link ab
 - Set the correct language for each note by tags.
 - Speak the card forever in a loop.
 - Blacken the screen and option lock inputs while speaking.
+
+# General Anki card template development tips
+- Semi automatic build from IDE: https://forums.ankiweb.net/t/mostly-automatic-build-into-anki-with-preprocessor-from-ide-and-testing-in-browser/35262
