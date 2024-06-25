@@ -8,7 +8,7 @@ Free Japanese dictionary app that works offline and ad-free. It features indepen
 
 ### [AnkiConnect Android](https://github.com/KamWithK/AnkiconnectAndroid)
 
-Unofficial AnkiConnect for Android. Allows web browser addons to interact with AnkiDroid (e.g. Yomichan is supported on the Kiwi Browser)
+Unofficial [AnkiConnect](https://git.foosoft.net/alex/anki-connect) support for Android. Allows web browser addons to interact with AnkiDroid via a HTTP API (e.g. Yomichan is supported on the Kiwi Browser)
 
 ### [AnkiDroid Companion](https://github.com/unalkalkan/AnkiDroid-Companion)
 
