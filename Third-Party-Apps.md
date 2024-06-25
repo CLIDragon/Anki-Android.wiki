@@ -6,6 +6,10 @@ Offline English Japanese dictionary that uses Jim Breen's JMDict (upgraded EDict
 
 Free Japanese dictionary app that works offline and ad-free. It features independent handwriting recognition and a database with 320k+ example sentences, 200k+ words and 6k+ Kanji. Word lists, Kanji stroke order diagrams, Conjugations and more are available. Words and Kanji can be sent to an AnkiDroid deck of your choice, fields and tags can also be preset.
 
+### [AnkiConnect Android](https://github.com/KamWithK/AnkiconnectAndroid)
+
+Unofficial AnkiConnect for Android. Allows web browser addons to interact with AnkiDroid (e.g. Yomichan is supported on the Kiwi Browser)
+
 ### [AnkiDroid Companion](https://github.com/unalkalkan/AnkiDroid-Companion)
 
 Extension app designed to enhance AnkiDroid's functionality. It currently offers convenient access to AnkiDroid's Card Practicing feature via permanent notifications with no need to open the app itself. It's planned to add home screen and lock screen widgets to practice cards.
